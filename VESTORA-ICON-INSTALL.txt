@@ -1,0 +1,18 @@
+VESTORA APP ICON INSTALL
+
+1. Upload these three files into the VESTORA GitHub repository root (the same folder as index.html):
+   - vestora-icon.svg
+   - vestora-apple-touch.png
+   - site.webmanifest
+
+2. Open index.html in GitHub and add these lines inside <head>, immediately after <title>VESTORA</title>:
+
+<link rel="icon" type="image/svg+xml" href="vestora-icon.svg?v=1">
+<link rel="apple-touch-icon" href="vestora-apple-touch.png?v=1">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#080b18">
+
+3. Commit the changes. Render should redeploy automatically.
+4. On iPhone, delete the old VESTORA home-screen bookmark and add the site to the Home Screen again so iOS fetches the new icon.
+
+Note: GitHub rejected direct repository writes from this connection (HTTP 403), so these assets are prepared for upload; the live site has not been changed yet.
