@@ -192,17 +192,6 @@
           <small id="date"></small>
         </div>
 
-        <div class="notice">
-          <b>Account and transaction status</b>
-          <p>Only deposits that have been independently verified and approved by an authorised administrator can be credited. Never send funds until you have confirmed the receiving address and network.</p>
-        </div>
-
-        <div class="notice">
-          <b>🔐 Secure your account with a passkey</b>
-          <p>Your device may use Face ID, fingerprint, PIN or a security key. VESTORA does not receive your biometric data.</p>
-          <button id="registerPasskeyBtn" class="primary compact">Set up Face ID / Fingerprint</button>
-        </div>
-
         <!-- USD WALLET PERFORMANCE CHART -->
         <section class="portfolio-panel">
           <div class="portfolio-topline">
@@ -264,6 +253,7 @@
           <button data-go="wallet">▣<b>Wallet & deposits</b><small>View deposit options</small></button>
           <button data-go="markets">⌁<b>Crypto markets</b><small>Market data status</small></button>
           <button data-go="activity"><b>Recent activity</b><small>Review transactions</small></button>
+          <button id="registerPasskeyBtn" type="button"><b>Passkey security</b><small>Set up Face ID / fingerprint</small></button>
         </div>
 
         <!-- HOMEPAGE LIVE COIN MARKET PREVIEW -->
@@ -402,11 +392,6 @@
           <span class="pill">USD WALLET</span>
         </div>
 
-        <div class="notice">
-          <b>Deposit processing</b>
-          <p>Deposit requests are recorded for administrator review. A submitted transaction hash is not proof of payment. An administrator must independently verify the transaction on the correct blockchain before approving a credit.</p>
-        </div>
-
         <div class="panel">
           <h3>Submit a deposit transaction</h3>
           <label>Network
@@ -503,10 +488,6 @@
           <button type="button" class="admin-back-button" data-admin-back>Back to Admin Dashboard</button>
           <small>DEPOSIT CONTROL</small>
           <h1>Pending Deposits</h1>
-          <div class="notice">
-            <b>Manual verification required</b>
-            <p>Before approval, independently inspect the transaction on the correct blockchain explorer, confirm the receiving address, asset, amount, confirmations and that the transaction has not already been credited. This interface does not automatically monitor blockchains.</p>
-          </div>
           <div class="table">
             <h3>Deposit requests awaiting review</h3>
             <table>
@@ -579,7 +560,7 @@
     </div>
 
     <footer class="appfooter">
-      VESTORA · Digital asset services involve risk. Verify all transaction details before sending funds.
+      VESTORA
     </footer>
   </section>
 </main>
