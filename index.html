@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080b18">
-  <link rel="icon" type="image/svg+xml" href="./vestora-icon.svg">
+<link rel="icon" type="image/svg+xml" href="./vestora-icon.svg">
 <link rel="apple-touch-icon" href="./vestora-apple-touch.png">
 <link rel="manifest" href="./site.webmanifest">
 <title>VESTORA</title>
@@ -16,7 +16,18 @@
 <link rel="stylesheet" href="markets.css">
 <link rel="stylesheet" href="vestora-luxury.css">
 
+<!-- PROFESSIONAL LUCIDE ICONS -->
+<script src="https://unpkg.com/lucide@latest"></script>
+
 <style>
+.vestora-icon{
+  width:19px;height:19px;display:inline-block;
+  vertical-align:middle;flex-shrink:0;
+  stroke-width:1.8;
+}
+nav button,.quick button,.admin-dashboard-card{
+  display:flex;align-items:center;gap:12px;
+}
 .vst-promo {
   position:relative;display:grid;grid-template-columns:180px 1fr;
   gap:22px;align-items:center;overflow:hidden;margin:22px 0;
@@ -40,8 +51,6 @@
 .vst-disclaimer{font-size:9px!important;color:#8994ac!important}
 .vst-market-btn{border:1px solid #e1c16e;background:linear-gradient(100deg,#b88a35,#e2c477);color:#171321;padding:11px 16px;border-radius:9px;font-weight:700;font-size:11px;margin-top:5px}
 .vst-market-btn:hover{transform:translateY(-2px);box-shadow:0 8px 25px #d5a43d44}
-
-/* HOMEPAGE LIVE MARKET SECTION */
 .home-market-preview{margin:26px 0;padding:22px;border:1px solid #ffffff14;border-radius:17px;background:linear-gradient(145deg,#111927,#0d1420);box-shadow:0 14px 35px #0003}
 .home-market-heading{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:20px}
 .home-market-heading small{color:#d8b765;font-size:9px;font-weight:700;letter-spacing:2px}
@@ -63,7 +72,6 @@
 .home-market-price small{display:block;margin-top:4px;font-size:10px;font-weight:700}
 .home-market-price .positive{color:#27c995}
 .home-market-price .negative{color:#f06b78}
-
 @media(max-width:850px){
   .vst-promo{grid-template-columns:125px 1fr;gap:13px;padding:16px}
   .vst-coin-mark{width:85px;height:85px;font-size:42px}
@@ -166,11 +174,11 @@
     <a class="brand"><b>V</b> VESTORA</a>
     <small class="sidehead">WORKSPACE</small>
     <nav>
-      <button class="active" data-page="overview">⌂　Overview</button>
-      <button data-page="markets">⌁　Markets</button>
-      <button data-page="wallet">▣　Wallet & deposits</button>
-      <button data-page="activity">Activity</button>
-      <button id="adminNav" class="hide" data-page="admin">⚙　Admin panel</button>
+      <button class="active" data-page="overview"><i class="vestora-icon" data-lucide="layout-dashboard"></i>Overview</button>
+      <button data-page="markets"><i class="vestora-icon" data-lucide="chart-no-axes-combined"></i>Markets</button>
+      <button data-page="wallet"><i class="vestora-icon" data-lucide="wallet"></i>Wallet & deposits</button>
+      <button data-page="activity"><i class="vestora-icon" data-lucide="history"></i>Activity</button>
+      <button id="adminNav" class="hide" data-page="admin"><i class="vestora-icon" data-lucide="shield-check"></i>Admin panel</button>
     </nav>
   </aside>
 
@@ -195,7 +203,6 @@
           <small id="date"></small>
         </div>
 
-        <!-- USD WALLET PERFORMANCE CHART -->
         <section class="portfolio-panel">
           <div class="portfolio-topline">
             <div>
@@ -227,7 +234,6 @@
           </div>
         </section>
 
-        <!-- ACCOUNT BALANCES -->
         <div class="stats dashboard-stats">
           <article class="featured">
             <small>USD WALLET BALANCE</small>
@@ -253,13 +259,12 @@
 
         <h3>Explore VESTORA</h3>
         <div class="quick">
-          <button data-go="wallet">▣<b>Wallet & deposits</b><small>View deposit options</small></button>
-          <button data-go="markets">⌁<b>Crypto markets</b><small>Market data status</small></button>
-          <button data-go="activity"><b>Recent activity</b><small>Review transactions</small></button>
-          <button id="registerPasskeyBtn" type="button"><b>Passkey security</b><small>Set up Face ID / fingerprint</small></button>
+          <button data-go="wallet"><i class="vestora-icon" data-lucide="wallet"></i><b>Wallet & deposits</b><small>View deposit options</small></button>
+          <button data-go="markets"><i class="vestora-icon" data-lucide="chart-line"></i><b>Crypto markets</b><small>Market data status</small></button>
+          <button data-go="activity"><i class="vestora-icon" data-lucide="receipt-text"></i><b>Recent activity</b><small>Review transactions</small></button>
+          <button id="registerPasskeyBtn" type="button"><i class="vestora-icon" data-lucide="fingerprint"></i><b>Passkey security</b><small>Set up Face ID / fingerprint</small></button>
         </div>
 
-        <!-- HOMEPAGE LIVE COIN MARKET PREVIEW -->
         <section class="home-market-preview">
           <div class="home-market-heading">
             <div>
@@ -274,7 +279,6 @@
           </div>
         </section>
 
-        <!-- FEATURED VST COIN -->
         <section class="vst-promo vst-promo-home">
           <div class="vst-promo-art">
             <span class="vst-orbit"></span>
@@ -282,7 +286,7 @@
             <small>THE VESTORA ECOSYSTEM</small>
           </div>
           <div class="vst-promo-copy">
-            <span class="vst-eyebrow">✦ VESTORA'S FEATURED COIN</span>
+            <span class="vst-eyebrow">VESTORA'S FEATURED COIN</span>
             <h2>VST <em>— Your platform's coin.</em></h2>
             <p>Get to know the official internal coin of VESTORA. Discover its role in the platform and explore its details.</p>
             <div class="vst-tags">
@@ -294,7 +298,6 @@
           </div>
         </section>
       </section>
-
       <!-- MARKETS -->
       <section id="markets" class="page hide vestora-markets">
         <div class="market-heading">
@@ -363,11 +366,14 @@
                 <h3>Spot markets</h3>
                 <small>Prices in USDT</small>
               </div>
-              <button id="marketWatchToggle" class="watch-toggle">☆ Watchlist</button>
+              <button id="marketWatchToggle" class="watch-toggle">
+                <i class="vestora-icon" data-lucide="star"></i>
+                Watchlist
+              </button>
             </div>
 
             <label class="market-search">
-              <span>⌕</span>
+              <i class="vestora-icon" data-lucide="search"></i>
               <input id="marketSearch" type="search" placeholder="Search coin or pair">
             </label>
 
@@ -396,7 +402,10 @@
         </div>
 
         <div class="panel">
-          <h3>Submit a deposit transaction</h3>
+          <h3>
+            <i class="vestora-icon" data-lucide="arrow-down-to-line"></i>
+            Submit a deposit transaction
+          </h3>
           <label>Network
             <select id="depositNetwork">
               <option value="BTC_MAINNET">Bitcoin Mainnet (BTC)</option>
@@ -409,26 +418,41 @@
           <label>Transaction hash
             <input id="depositHash" placeholder="Paste the blockchain transaction hash">
           </label>
-          <button id="submitDeposit" class="primary">Submit for review</button>
+          <button id="submitDeposit" class="primary">
+            <i class="vestora-icon" data-lucide="send"></i>
+            Submit for review
+          </button>
         </div>
 
         <div class="panel">
-          <h3>Receiving addresses</h3>
+          <h3>
+            <i class="vestora-icon" data-lucide="landmark"></i>
+            Receiving addresses
+          </h3>
           <p class="fine">Confirm the address and network with VESTORA support before transferring funds. Sending assets on the wrong network may result in permanent loss.</p>
           <div class="address">
             <b>BTC · Bitcoin Mainnet</b>
             <code>bc1qyw5hj746zg6h9cwv1wzj3mfaacus5fnepldz0u</code>
-            <button class="copy" data-copy="bc1qyw5hj746zg6h9cwv1wzj3mfaacus5fnepldz0u">Copy</button>
+            <button class="copy" data-copy="bc1qyw5hj746zg6h9cwv1wzj3mfaacus5fnepldz0u">
+              <i class="vestora-icon" data-lucide="copy"></i>
+              Copy
+            </button>
           </div>
           <div class="address">
             <b>BNB · BNB Smart Chain (BEP20)</b>
             <code>0x8D976805B946da236Ae4f52b0fb58dd55AFC5DB8</code>
-            <button class="copy" data-copy="0x8D976805B946da236Ae4f52b0fb58dd55AFC5DB8">Copy</button>
+            <button class="copy" data-copy="0x8D976805B946da236Ae4f52b0fb58dd55AFC5DB8">
+              <i class="vestora-icon" data-lucide="copy"></i>
+              Copy
+            </button>
           </div>
         </div>
 
         <div class="table">
-          <h3>My deposit requests</h3>
+          <h3>
+            <i class="vestora-icon" data-lucide="clipboard-list"></i>
+            My deposit requests
+          </h3>
           <table>
             <thead><tr><th>Asset</th><th>Amount</th><th>Status</th><th>Submitted</th></tr></thead>
             <tbody id="depositRows"><tr><td colspan="4">No deposit requests.</td></tr></tbody>
@@ -441,14 +465,16 @@
         <small>ACCOUNT TIMELINE</small>
         <h1>Activity</h1>
         <div class="table">
-          <h3>Recent transactions</h3>
+          <h3>
+            <i class="vestora-icon" data-lucide="history"></i>
+            Recent transactions
+          </h3>
           <table>
             <thead><tr><th>Type</th><th>Description</th><th>Amount</th><th>Status</th></tr></thead>
             <tbody id="activityRows"><tr><td colspan="4">No activity yet.</td></tr></tbody>
           </table>
         </div>
       </section>
-
       <!-- ADMIN -->
       <section id="admin" class="page hide">
         <div id="adminDashboardHome" class="admin-dashboard-home">
@@ -458,37 +484,52 @@
 
           <div class="admin-dashboard-grid">
             <button type="button" class="admin-dashboard-card" data-admin-view="deposits">
-              <span class="admin-card-icon"></span>
+              <span class="admin-card-icon">
+                <i class="vestora-icon" data-lucide="inbox"></i>
+              </span>
               <span class="admin-card-copy">
                 <strong>Pending Deposits</strong>
                 <small>Review deposit requests and manage approvals</small>
               </span>
-              <span class="admin-card-arrow"></span>
+              <span class="admin-card-arrow">
+                <i class="vestora-icon" data-lucide="chevron-right"></i>
+              </span>
             </button>
 
             <button type="button" class="admin-dashboard-card" data-admin-view="balance">
-              <span class="admin-card-icon">＄</span>
+              <span class="admin-card-icon">
+                <i class="vestora-icon" data-lucide="wallet"></i>
+              </span>
               <span class="admin-card-copy">
                 <strong>Balance Management</strong>
                 <small>Find a customer and adjust their USD or VST balance</small>
               </span>
-              <span class="admin-card-arrow"></span>
+              <span class="admin-card-arrow">
+                <i class="vestora-icon" data-lucide="chevron-right"></i>
+              </span>
             </button>
 
             <button type="button" class="admin-dashboard-card" data-admin-view="history">
-              <span class="admin-card-icon">≡</span>
+              <span class="admin-card-icon">
+                <i class="vestora-icon" data-lucide="clipboard-list"></i>
+              </span>
               <span class="admin-card-copy">
                 <strong>Balance Adjustment History</strong>
                 <small>Review the recorded admin balance changes</small>
               </span>
-              <span class="admin-card-arrow"></span>
+              <span class="admin-card-arrow">
+                <i class="vestora-icon" data-lucide="chevron-right"></i>
+              </span>
             </button>
           </div>
         </div>
 
         <!-- PENDING DEPOSITS -->
         <section id="adminViewDeposits" class="admin-subview hide">
-          <button type="button" class="admin-back-button" data-admin-back>Back to Admin Dashboard</button>
+          <button type="button" class="admin-back-button" data-admin-back>
+            <i class="vestora-icon" data-lucide="arrow-left"></i>
+            Back to Admin Dashboard
+          </button>
           <small>DEPOSIT CONTROL</small>
           <h1>Pending Deposits</h1>
           <div class="table">
@@ -502,7 +543,10 @@
 
         <!-- CUSTOMER BALANCE MANAGEMENT -->
         <section id="adminViewBalance" class="admin-subview hide">
-          <button type="button" class="admin-back-button" data-admin-back>Back to Admin Dashboard</button>
+          <button type="button" class="admin-back-button" data-admin-back>
+            <i class="vestora-icon" data-lucide="arrow-left"></i>
+            Back to Admin Dashboard
+          </button>
           <small>ACCOUNT CONTROLS</small>
           <h1>Balance Management</h1>
 
@@ -546,7 +590,10 @@
 
         <!-- BALANCE ADJUSTMENT AUDIT HISTORY -->
         <section id="adminViewHistory" class="admin-subview hide">
-          <button type="button" class="admin-back-button" data-admin-back>Back to Admin Dashboard</button>
+          <button type="button" class="admin-back-button" data-admin-back>
+            <i class="vestora-icon" data-lucide="arrow-left"></i>
+            Back to Admin Dashboard
+          </button>
           <small>ADMIN AUDIT</small>
           <h1>Balance Adjustment History</h1>
           <div class="table balance-adjustment-history">
@@ -573,6 +620,14 @@
 <script src="markets.js"></script>
 <script src="app.js"></script>
 <script src="vestora-settings.js"></script>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    if (window.lucide) {
+      window.lucide.createIcons();
+    }
+  });
+</script>
 
 </body>
 </html>
