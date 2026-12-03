@@ -176,6 +176,7 @@
             <small class="lux-note">
               Your message is saved securely to your account.
               Support inbox delivery is not configured yet.
+              Your message is saved securely for the VESTORA support team to review.
             </small>
           </form>
         </article>
