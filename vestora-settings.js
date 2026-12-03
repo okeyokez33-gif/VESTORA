@@ -448,7 +448,7 @@
 
       $("luxFeedbackForm").reset();
       toast("Your message has been saved to your account.");
-
+toast("Your message has been sent to VESTORA Support.");
     }catch(error){
       toast(error.message||"Could not save your message.");
 
