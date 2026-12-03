@@ -30,7 +30,6 @@
     setTimeout(()=>t.classList.remove("show"),3800);
   }
 
-  // Remove the old passkey notice if it still exists.
   function removeOldPasskeyNotice(){
     document.querySelectorAll("#overview .notice").forEach(el=>{
       if((el.textContent||"").toLowerCase()
@@ -70,6 +69,43 @@
 
       <div class="lux-settings-grid">
 
+        <article class="lux-setting-card lux-profile-card">
+          <div class="lux-card-icon">◎</div>
+          <div>
+            <h3>Profile picture</h3>
+            <p>Upload a photo to personalise your VESTORA account. It stays on your account when you sign out.</p>
+          </div>
+
+          <div class="lux-profile-preview-wrap">
+            <div id="luxProfilePreview" class="lux-profile-preview">V</div>
+
+            <div class="lux-profile-actions">
+              <label class="lux-action primary lux-upload-label" for="luxProfileFile">
+                Choose photo
+              </label>
+
+              <input
+                id="luxProfileFile"
+                type="file"
+                accept="image/png,image/jpeg,image/webp"
+                hidden
+              >
+
+              <button
+                id="luxRemoveProfilePhoto"
+                class="lux-action danger"
+                type="button"
+              >
+                Remove photo
+              </button>
+            </div>
+          </div>
+
+          <small class="lux-note">
+            JPG, PNG or WebP. Maximum file size: 5MB.
+          </small>
+        </article>
+
         <article class="lux-setting-card">
           <div class="lux-card-icon">◐</div>
           <div>
@@ -82,6 +118,7 @@
               <b>Theme</b>
               <small>Switch between dark and light mode</small>
             </div>
+
             <button id="luxThemeToggle" class="lux-action">
               Switch to light mode
             </button>
@@ -106,6 +143,7 @@
             <button id="luxAddPasskey" class="lux-action primary">
               Set up a passkey
             </button>
+
             <button id="luxRemovePasskey" class="lux-action danger">
               Remove a passkey
             </button>
@@ -122,20 +160,34 @@
           <form id="luxPasswordForm" class="lux-form">
             <label>
               Current password
-              <input id="luxCurrentPassword" type="password"
-                autocomplete="current-password" required>
+              <input
+                id="luxCurrentPassword"
+                type="password"
+                autocomplete="current-password"
+                required
+              >
             </label>
 
             <label>
               New password
-              <input id="luxNewPassword" type="password"
-                autocomplete="new-password" minlength="8" required>
+              <input
+                id="luxNewPassword"
+                type="password"
+                autocomplete="new-password"
+                minlength="8"
+                required
+              >
             </label>
 
             <label>
               Confirm new password
-              <input id="luxConfirmPassword" type="password"
-                autocomplete="new-password" minlength="8" required>
+              <input
+                id="luxConfirmPassword"
+                type="password"
+                autocomplete="new-password"
+                minlength="8"
+                required
+              >
             </label>
 
             <button class="lux-action primary" type="submit">
@@ -164,9 +216,14 @@
 
             <label>
               Your message
-              <textarea id="luxFeedbackMessage"
-                minlength="8" maxlength="5000" rows="4"
-                required placeholder="Tell us how we can help…"></textarea>
+              <textarea
+                id="luxFeedbackMessage"
+                minlength="8"
+                maxlength="5000"
+                rows="4"
+                required
+                placeholder="Tell us how we can help…"
+              ></textarea>
             </label>
 
             <button class="lux-action primary" type="submit">
@@ -174,8 +231,6 @@
             </button>
 
             <small class="lux-note">
-              Your message is saved securely for the VESTORA support team to review.
-              Support inbox delivery is not configured yet.
               Your message is saved securely for the VESTORA support team to review.
             </small>
           </form>
@@ -188,6 +243,12 @@
 
     button.addEventListener("click",showSettings);
     $("luxThemeToggle").addEventListener("click",toggleTheme);
+    $("luxProfileFile").addEventListener("change",uploadProfilePhoto);
+    $("luxRemoveProfilePhoto").addEventListener("click",removeProfilePhoto);
+
+    addProfileStyles();
+    renderProfilePhoto();
+
     $("luxAddPasskey").addEventListener("click",addPasskey);
     $("luxRemovePasskey").addEventListener("click",removePasskey);
     $("luxPasswordForm").addEventListener("submit",changePassword);
@@ -208,6 +269,282 @@
     if($("title"))$("title").textContent="Settings";
 
     refreshPasskeys();
+  }
+
+  // =====================================================
+  // PROFILE PICTURE
+  // =====================================================
+
+  function addProfileStyles(){
+    if($("luxProfileStyles"))return;
+
+    const style=document.createElement("style");
+    style.id="luxProfileStyles";
+
+    style.textContent=`
+      .lux-profile-preview-wrap{
+        display:flex;
+        align-items:center;
+        gap:16px;
+        margin-top:18px;
+        flex-wrap:wrap;
+      }
+
+      .lux-profile-preview{
+        width:76px;
+        height:76px;
+        min-width:76px;
+        border-radius:50%;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        overflow:hidden;
+        background:linear-gradient(145deg,#d6b15c,#80602a);
+        color:#080b13;
+        font-size:27px;
+        font-weight:800;
+        border:2px solid rgba(214,177,92,.7);
+      }
+
+      .lux-profile-preview img{
+        width:100%;
+        height:100%;
+        object-fit:cover;
+      }
+
+      .lux-profile-actions{
+        display:flex;
+        gap:9px;
+        flex-wrap:wrap;
+      }
+
+      .lux-upload-label{
+        display:inline-flex;
+        align-items:center;
+        justify-content:center;
+        cursor:pointer;
+      }
+
+      #avatar{
+        overflow:hidden;
+      }
+
+      #avatar img{
+        width:100%;
+        height:100%;
+        object-fit:cover;
+        border-radius:inherit;
+        display:block;
+      }
+    `;
+
+    document.head.appendChild(style);
+  }
+
+  function profileInitial(){
+    const name=currentUser?.user_metadata?.full_name
+      ||currentUser?.user_metadata?.name
+      ||currentUser?.email
+      ||"VESTORA";
+
+    return String(name).trim().charAt(0).toUpperCase()||"V";
+  }
+
+  function profilePhotoUrl(){
+    return currentUser?.user_metadata?.avatar_url||"";
+  }
+
+  function paintAvatar(element,url){
+    if(!element)return;
+
+    if(url){
+      element.textContent="";
+
+      const img=document.createElement("img");
+      img.src=url;
+      img.alt="Profile picture";
+
+      img.onerror=()=>{
+        element.textContent=profileInitial();
+      };
+
+      element.appendChild(img);
+    }else{
+      element.textContent=profileInitial();
+    }
+  }
+
+  function renderProfilePhoto(){
+    const url=profilePhotoUrl();
+
+    const preview=$("luxProfilePreview");
+
+    if(preview){
+      paintAvatar(preview,url);
+    }
+
+    paintAvatar($("avatar"),url);
+
+    const remove=$("luxRemoveProfilePhoto");
+
+    if(remove){
+      remove.disabled=!url;
+    }
+  }
+
+  async function uploadProfilePhoto(event){
+    const input=event.target;
+    const file=input.files&&input.files[0];
+
+    if(!file)return;
+
+    if(!currentUser){
+      input.value="";
+      return toast("Please sign in first.");
+    }
+
+    const allowed=[
+      "image/jpeg",
+      "image/png",
+      "image/webp"
+    ];
+
+    if(!allowed.includes(file.type)){
+      input.value="";
+      return toast("Choose a JPG, PNG or WebP image.");
+    }
+
+    if(file.size>5*1024*1024){
+      input.value="";
+      return toast("Your photo must be 5MB or smaller.");
+    }
+
+    input.disabled=true;
+
+    try{
+      const extension=file.type==="image/png"?"png":
+        file.type==="image/webp"?"webp":"jpg";
+
+      const path=currentUser.id+"/profile-"+Date.now()+"."+extension;
+
+      const {error:uploadError}=await sb.storage
+        .from("profile-avatars")
+        .upload(path,file,{
+          upsert:false,
+          contentType:file.type
+        });
+
+      if(uploadError)throw uploadError;
+
+      const {data}=sb.storage
+        .from("profile-avatars")
+        .getPublicUrl(path);
+
+      const publicUrl=data?.publicUrl;
+
+      if(!publicUrl){
+        throw new Error("Could not create the photo link.");
+      }
+
+      const oldPath=currentUser.user_metadata?.avatar_path||"";
+
+      const {data:updateData,error:updateError}=await sb.auth.updateUser({
+        data:{
+          avatar_url:publicUrl,
+          avatar_path:path
+        }
+      });
+
+      if(updateError)throw updateError;
+
+      currentUser=updateData?.user||{
+        ...currentUser,
+        user_metadata:{
+          ...(currentUser.user_metadata||{}),
+          avatar_url:publicUrl,
+          avatar_path:path
+        }
+      };
+
+      renderProfilePhoto();
+
+      if(oldPath&&oldPath!==path){
+        await sb.storage
+          .from("profile-avatars")
+          .remove([oldPath]);
+      }
+
+      toast("Profile picture updated successfully.");
+
+    }catch(error){
+      toast(error.message||"Could not upload your profile picture.");
+
+    }finally{
+      input.disabled=false;
+      input.value="";
+    }
+  }
+
+  async function removeProfilePhoto(){
+    if(!currentUser){
+      return toast("Please sign in first.");
+    }
+
+    const oldPath=currentUser.user_metadata?.avatar_path||"";
+
+    if(!currentUser.user_metadata?.avatar_url){
+      return toast("You have no profile picture to remove.");
+    }
+
+    if(!confirm("Remove your profile picture?")){
+      return;
+    }
+
+    const removeButton=$("luxRemoveProfilePhoto");
+    removeButton.disabled=true;
+
+    try{
+      const {data:updateData,error:updateError}=await sb.auth.updateUser({
+        data:{
+          avatar_url:null,
+          avatar_path:null
+        }
+      });
+
+      if(updateError)throw updateError;
+
+      currentUser=updateData?.user||{
+        ...currentUser,
+        user_metadata:{
+          ...(currentUser.user_metadata||{}),
+          avatar_url:null,
+          avatar_path:null
+        }
+      };
+
+      renderProfilePhoto();
+
+      if(oldPath){
+        const {error:removeError}=await sb.storage
+          .from("profile-avatars")
+          .remove([oldPath]);
+
+        if(removeError){
+          console.warn(
+            "Old profile image could not be deleted:",
+            removeError.message
+          );
+        }
+      }
+
+      toast("Profile picture removed.");
+
+    }catch(error){
+      toast(error.message||"Could not remove your profile picture.");
+
+    }finally{
+      removeButton.disabled=false;
+    }
   }
 
   // =====================================================
@@ -240,6 +577,7 @@
 
   async function refreshPasskeys(){
     const status=$("luxPasskeyStatus");
+
     if(!status)return;
 
     if(!currentUser){
@@ -448,7 +786,7 @@
 
       $("luxFeedbackForm").reset();
       toast("Your message has been sent to VESTORA Support.");
-toast("Your message has been sent to VESTORA Support.");
+
     }catch(error){
       toast(error.message||"Could not save your message.");
 
@@ -497,6 +835,7 @@ toast("Your message has been sent to VESTORA Support.");
 
   function observeApp(){
     const app=$("app");
+
     if(!app)return;
 
     let wasHidden=app.classList.contains("hide");
@@ -532,11 +871,14 @@ toast("Your message has been sent to VESTORA Support.");
     if(currentUser){
       removeOldPasskeyNotice();
       refreshPasskeys();
+      renderProfilePhoto();
     }
   });
 
   sb.auth.onAuthStateChange((_event,session)=>{
     currentUser=session?.user||null;
+
+    renderProfilePhoto();
 
     if(currentUser){
       setTimeout(()=>{
