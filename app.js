@@ -14,10 +14,7 @@
   let portfolioDragStart=null;
 
   const safe=s=>String(s??"").replace(/[&<>"]/g,x=>({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;"
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"
   }[x]));
 
   function toast(s){
@@ -29,10 +26,8 @@
 
   function money(value){
     return new Intl.NumberFormat("en-US",{
-      style:"currency",
-      currency:"USD",
-      minimumFractionDigits:2,
-      maximumFractionDigits:2
+      style:"currency",currency:"USD",
+      minimumFractionDigits:2,maximumFractionDigits:2
     }).format(Number(value||0));
   }
 
@@ -46,7 +41,6 @@
     ["login","signup","reset"].forEach(x=>
       $(x).classList.toggle("hide",x!==tab)
     );
-
     document.querySelectorAll("[data-tab]").forEach(b=>
       b.classList.toggle("selected",b.dataset.tab===tab)
     );
@@ -80,6 +74,9 @@
     if(page==="markets"&&window.VestoraMarkets)
       window.VestoraMarkets.load();
 
+    if(page==="overview")
+      loadUsdHistory();
+
     if(page==="wallet")
       loadDeposits();
 
@@ -91,44 +88,38 @@
   // USD WALLET PERFORMANCE CHART
   // =====================================================
 
-  function getTransactionBalancePoint(transaction){
-    const currency=String(transaction.currency||"USD").toUpperCase();
-
-    if(currency!=="USD")return null;
-
-    const status=String(transaction.status||"").toLowerCase();
-
-    if(!["completed","approved","success","successful","confirmed"].includes(status))
-      return null;
-
-    const possibleBalance=[
-      transaction.balance_after,
-      transaction.balance_after_usd,
-      transaction.running_balance,
-      transaction.wallet_balance_after
-    ];
-
-    const balance=possibleBalance.find(value=>
-      value!==null&&value!==undefined&&Number.isFinite(Number(value))
-    );
-
-    if(balance===undefined)return null;
-
-    const timestamp=new Date(transaction.created_at).getTime();
-
-    if(!Number.isFinite(timestamp))return null;
-
-    return {
-      time:timestamp,
-      balance:Number(balance)
-    };
+  function prepareUsdHistory(records){
+    usdHistory=(records||[])
+      .map(record=>({
+        time:new Date(record.recorded_at).getTime(),
+        balance:Number(record.balance)
+      }))
+      .filter(point=>
+        Number.isFinite(point.time)&&Number.isFinite(point.balance)
+      )
+      .sort((a,b)=>a.time-b.time);
   }
 
-  function prepareUsdHistory(transactions){
-    usdHistory=(transactions||[])
-      .map(getTransactionBalancePoint)
-      .filter(Boolean)
-      .sort((a,b)=>a.time-b.time);
+  async function loadUsdHistory(){
+    if(!user)return;
+
+    const {data,error}=await sb.from("wallet_balance_history")
+      .select("balance,recorded_at")
+      .eq("user_id",user.id)
+      .eq("currency","USD")
+      .order("recorded_at",{ascending:true})
+      .limit(2000);
+
+    if(error){
+      const status=$("portfolioChartStatus");
+      if(status)status.textContent=
+        "Unable to load wallet history: "+error.message;
+      console.error("VESTORA wallet history:",error);
+      return;
+    }
+
+    prepareUsdHistory(data||[]);
+    drawPortfolioChart();
   }
 
   function getRangeStart(range){
@@ -154,10 +145,7 @@
     if(!svg||!status)return;
 
     const rangeStart=getRangeStart(selectedPortfolioRange);
-
-    const points=usdHistory.filter(point=>
-      point.time>=rangeStart
-    );
+    const points=usdHistory.filter(point=>point.time>=rangeStart);
 
     if(!points.length){
       svg.innerHTML=`
@@ -174,7 +162,6 @@
       status.textContent=usdHistory.length
         ?"No balance snapshots available for this period"
         :"No USD balance history available yet";
-
       return;
     }
 
@@ -196,24 +183,22 @@
     }
 
     const xSpan=Math.max(
-      points[points.length-1].time-points[0].time,
-      1
+      points[points.length-1].time-points[0].time,1
     );
 
     const ySpan=max-min;
 
-    const x=time=>
-      padLeft+
+    const x=time=>padLeft+
       ((time-points[0].time)/xSpan)*
       (width-padLeft-padRight);
 
-    const y=value=>
-      padTop+
+    const y=value=>padTop+
       ((max-value)/ySpan)*
       (height-padTop-padBottom);
 
     const path=points.map((p,index)=>
-      (index===0?"M":"L")+x(p.time).toFixed(2)+" "+y(p.balance).toFixed(2)
+      (index===0?"M":"L")+
+      x(p.time).toFixed(2)+" "+y(p.balance).toFixed(2)
     ).join(" ");
 
     const area=path+
@@ -225,10 +210,13 @@
       const value=max-i*(ySpan/3);
 
       return `
-        <line x1="${padLeft}" y1="${gy}" x2="${width-padRight}" y2="${gy}"
+        <line x1="${padLeft}" y1="${gy}"
+          x2="${width-padRight}" y2="${gy}"
           stroke="#ffffff12" stroke-dasharray="4 6"/>
-        <text x="${padLeft-10}" y="${gy+4}" text-anchor="end"
-          fill="#8994ac" font-size="10">${money(value)}</text>
+        <text x="${padLeft-10}" y="${gy+4}"
+          text-anchor="end" fill="#8994ac" font-size="10">
+          ${money(value)}
+        </text>
       `;
     }).join("");
 
@@ -236,13 +224,13 @@
     const first=points[0];
 
     const dateLabel=time=>new Date(time).toLocaleDateString(undefined,{
-      month:"short",
-      day:"numeric"
+      month:"short",day:"numeric"
     });
 
     svg.innerHTML=`
       <defs>
-        <linearGradient id="portfolioAreaFill" x1="0" y1="0" x2="0" y2="1">
+        <linearGradient id="portfolioAreaFill"
+          x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stop-color="#d9b45f" stop-opacity=".28"/>
           <stop offset="100%" stop-color="#d9b45f" stop-opacity="0"/>
         </linearGradient>
@@ -275,7 +263,6 @@
 
   function setupPortfolioChart(){
     const controls=$("portfolioIntervals");
-
     if(!controls)return;
 
     controls.querySelectorAll("[data-range]").forEach(button=>{
@@ -354,11 +341,8 @@
 
     $("title").textContent=titles[view]||"Admin Dashboard";
 
-    if(view==="deposits")
-      loadAdminDeposits();
-
-    if(view==="history")
-      loadBalanceAdjustmentLogs();
+    if(view==="deposits")loadAdminDeposits();
+    if(view==="history")loadBalanceAdjustmentLogs();
   }
 
   document.querySelectorAll("[data-admin-view]").forEach(button=>{
@@ -381,7 +365,8 @@
       {data:p},
       {data:r},
       {data:w},
-      {data:tx}
+      {data:tx},
+      {data:history,error:historyError}
     ]=await Promise.all([
 
       sb.from("profiles")
@@ -403,7 +388,14 @@
         .select("*")
         .eq("user_id",u.id)
         .order("created_at",{ascending:false})
-        .limit(500)
+        .limit(500),
+
+      sb.from("wallet_balance_history")
+        .select("balance,recorded_at")
+        .eq("user_id",u.id)
+        .eq("currency","USD")
+        .order("recorded_at",{ascending:true})
+        .limit(2000)
     ]);
 
     role=r?.role||"customer";
@@ -417,14 +409,12 @@
 
     const usdBalance=Number(w?.balance||0);
     const vstBalance=Number(w?.vst_balance||0);
-
     const currency=String(w?.currency||"USD").toUpperCase();
 
     const displayMoney=currency==="USD"
       ?money(usdBalance)
       :new Intl.NumberFormat("en-US",{
-        style:"currency",
-        currency:currency
+        style:"currency",currency:currency
       }).format(usdBalance);
 
     $("balance").textContent=displayMoney;
@@ -432,8 +422,16 @@
     $("portfolioBalance").textContent=money(usdBalance);
     $("vstBalance").textContent=formatVST(vstBalance);
 
-    prepareUsdHistory(tx||[]);
-    drawPortfolioChart();
+    if(historyError){
+      console.error("VESTORA wallet history:",historyError);
+      $("portfolioChartStatus").textContent=
+        "Unable to load wallet history: "+historyError.message;
+      prepareUsdHistory([]);
+      drawPortfolioChart();
+    }else{
+      prepareUsdHistory(history||[]);
+      drawPortfolioChart();
+    }
 
     $("activityRows").innerHTML=(tx||[])
       .slice(0,20)
@@ -448,9 +446,7 @@
       '<tr><td colspan="4">No activity yet.</td></tr>';
 
     $("date").textContent=new Date().toLocaleDateString(undefined,{
-      month:"short",
-      day:"numeric",
-      year:"numeric"
+      month:"short",day:"numeric",year:"numeric"
     });
   }
 
@@ -479,18 +475,15 @@
     if(!window.isSecureContext||!window.PublicKeyCredential)
       return toast("Passkeys are not supported in this browser.");
 
-    if(!user)
-      return toast("Please sign in first.");
+    if(!user)return toast("Please sign in first.");
 
     const b=$("registerPasskeyBtn");
     b.disabled=true;
 
     try{
       const {error}=await sb.auth.registerPasskey();
-
       if(error)toast(error.message);
       else toast("Passkey registered successfully.");
-
     }catch(e){
       toast(e.message||"Passkey setup failed.");
     }finally{
@@ -508,7 +501,6 @@
     try{
       const {error}=await sb.auth.signInWithPasskey();
       if(error)toast(error.message);
-
     }catch(e){
       toast(e.message||"Passkey sign-in failed.");
     }finally{
@@ -526,14 +518,8 @@
       return toast("Complete all fields. Password must be at least 8 characters.");
 
     const {data,error}=await sb.auth.signUp({
-      email,
-      password,
-      options:{
-        data:{
-          full_name:name,
-          username
-        }
-      }
+      email,password,
+      options:{data:{full_name:name,username}}
     });
 
     if(error)toast(error.message);
@@ -563,7 +549,6 @@
 
     $("app").classList.add("hide");
     $("auth").classList.remove("hide");
-
     auth("login");
   };
 
@@ -591,8 +576,7 @@
   // =====================================================
 
   $("submitDeposit").onclick=async()=>{
-    if(!user)
-      return toast("Please sign in first.");
+    if(!user)return toast("Please sign in first.");
 
     const network=$("depositNetwork").value;
     const asset=network==="BTC_MAINNET"?"BTC":"BNB";
@@ -679,7 +663,6 @@
         );
 
         if(amount===null)return;
-
         if(!(Number(amount)>0))
           return toast("Enter a valid USD amount.");
 
@@ -820,20 +803,14 @@
     }
 
     $("adminUsdBalance").textContent=money(data.balance);
-
-    $("adminVstBalance").textContent=
-      formatVST(data.vst_balance);
+    $("adminVstBalance").textContent=formatVST(data.vst_balance);
 
     $("applyBalanceAdjustment").disabled=false;
   }
 
   function formatBalance(value,currency){
     const number=Number(value||0);
-
-    if(currency==="USD"){
-      return money(number);
-    }
-
+    if(currency==="USD")return money(number);
     return formatVST(number);
   }
 
@@ -921,8 +898,7 @@
       return toast("Please enter a reason of at least 5 characters.");
 
     const customerName=selectedBalanceCustomer.full_name||
-      selectedBalanceCustomer.username||
-      "this customer";
+      selectedBalanceCustomer.username||"this customer";
 
     const message=
       "Please confirm this balance adjustment:\n\n"+
