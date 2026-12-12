@@ -1,0 +1,279 @@
+/* VESTORA — PREMIUM DASHBOARD REFINEMENT */
+
+:root {
+  --lux-gold: #d6b15c;
+  --lux-gold-light: #f0d58d;
+  --lux-bg: #080b13;
+  --lux-panel: #111827;
+  --lux-border: rgba(214,177,92,.18);
+}
+
+body {
+  background-color: var(--lux-bg);
+  background-image:
+    radial-gradient(ellipse at 12% 5%, rgba(214,177,92,.09), transparent 34%),
+    radial-gradient(ellipse at 90% 85%, rgba(54,91,130,.10), transparent 35%);
+}
+
+.app > aside {
+  background: rgba(8,11,19,.97);
+  border-right: 1px solid var(--lux-border);
+}
+
+.app > aside .brand b {
+  background: linear-gradient(145deg,#f0d58d,#a77b35);
+  color: #15120c;
+  box-shadow: 0 0 25px rgba(214,177,92,.2);
+}
+
+.app > aside nav button {
+  border-radius: 11px;
+  transition: .25s ease;
+}
+
+.app > aside nav button.active,
+.app > aside nav button:hover {
+  background: rgba(214,177,92,.10);
+  border-color: rgba(214,177,92,.3);
+  color: var(--lux-gold-light);
+}
+
+header {
+  background: rgba(8,11,19,.72);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--lux-border);
+}
+
+header small,
+.pitch > div > small,
+.page > small {
+  color: var(--lux-gold);
+}
+
+.header-logout {
+  border-color: var(--lux-border);
+  background: rgba(214,177,92,.07);
+  transition: .25s ease;
+}
+
+.header-logout:hover {
+  border-color: var(--lux-gold);
+  color: var(--lux-gold-light);
+}
+
+.content {
+  max-width: 1700px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.welcome h1,
+.page h1 {
+  letter-spacing: -1px;
+}
+
+.welcome p,
+.page > p {
+  color: #9ba5b8;
+}
+
+.stats article,
+.wallet,
+.panel,
+.table,
+.portfolio-panel,
+.quick button {
+  border: 1px solid var(--lux-border);
+  border-radius: 17px;
+  background: linear-gradient(145deg,rgba(23,30,44,.96),rgba(12,17,29,.96));
+  box-shadow: 0 16px 42px rgba(0,0,0,.22);
+  transition: border-color .25s ease, transform .25s ease;
+}
+
+.stats article:hover,
+.quick button:hover {
+  border-color: rgba(214,177,92,.42);
+  transform: translateY(-2px);
+}
+
+.stats .featured,
+.wallet {
+  background: linear-gradient(125deg,#302819,#171c29 78%);
+  border-color: rgba(214,177,92,.42);
+}
+
+.stats .featured h2,
+.wallet h2 {
+  color: var(--lux-gold-light);
+}
+
+.dashboard-stats .vst-balance-card {
+  background: linear-gradient(145deg,#302819,#171c29);
+  border-color: rgba(214,177,92,.5);
+}
+
+.dashboard-stats .vst-balance-card h2 {
+  color: var(--lux-gold-light);
+}
+
+.stats small,
+.wallet small {
+  color: #b9aa89;
+  letter-spacing: 1.3px;
+}
+
+.quick button {
+  color: var(--lux-gold);
+  min-height: 125px;
+}
+
+.quick button .vestora-icon,
+.quick button [data-lucide] {
+  color: var(--lux-gold);
+}
+
+.primary {
+  background: linear-gradient(110deg,#a77b35,#f0d58d 55%,#bd9149);
+  color: #17130b;
+  box-shadow: 0 8px 25px rgba(214,177,92,.17);
+}
+
+.primary:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.secondary,
+.copy,
+.approve,
+.reject {
+  border-radius: 9px;
+}
+
+.portfolio-panel {
+  background:
+    radial-gradient(ellipse at 90% 0%,rgba(214,177,92,.09),transparent 42%),
+    linear-gradient(145deg,#151d2b,#0c111d);
+}
+
+.portfolio-topline small,
+.portfolio-chart-toolbar button.selected {
+  color: var(--lux-gold-light);
+}
+
+.portfolio-live {
+  border-color: rgba(214,177,92,.4);
+  background: rgba(214,177,92,.09);
+  color: var(--lux-gold-light);
+}
+
+.portfolio-chart-toolbar button.selected {
+  border-color: var(--lux-gold);
+  background: rgba(214,177,92,.13);
+}
+
+.home-market-preview,
+.vst-promo {
+  border-color: var(--lux-border);
+}
+
+.vst-promo-home {
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.vst-eyebrow,
+.vst-promo-art small {
+  color: var(--lux-gold-light);
+}
+
+.vst-coin-mark {
+  background: linear-gradient(145deg,#f0d58d,#a77b35);
+  color: #17130b;
+  box-shadow: 0 0 35px rgba(214,177,92,.2);
+}
+
+.admin-dashboard-card {
+  border-color: var(--lux-border);
+  background: linear-gradient(145deg,#171f2e,#101622);
+  border-radius: 15px;
+}
+
+.admin-dashboard-card:hover {
+  border-color: rgba(214,177,92,.55);
+  background: #1b2230;
+  transform: translateY(-2px);
+}
+
+.admin-card-icon {
+  background: rgba(214,177,92,.10);
+  color: var(--lux-gold-light);
+}
+
+.admin-card-arrow {
+  color: var(--lux-gold);
+}
+
+.admin-back-button {
+  border-color: var(--lux-border);
+}
+
+.admin-back-button:hover {
+  border-color: var(--lux-gold);
+  color: var(--lux-gold-light);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--lux-gold) !important;
+  box-shadow: 0 0 0 3px rgba(214,177,92,.10) !important;
+}
+
+.appfooter {
+  border-color: var(--lux-border);
+  letter-spacing: 2px;
+}
+
+@media(max-width:850px) {
+  .app > aside {
+    border-right-color: var(--lux-border);
+  }
+}
+
+@media(max-width:560px) {
+  header {
+    background: rgba(8,11,19,.94);
+  }
+
+  .app > aside {
+    background: rgba(8,11,19,.97);
+    border-top: 1px solid var(--lux-border);
+  }
+
+  .app > aside nav button.active {
+    color: var(--lux-gold-light);
+    background: rgba(214,177,92,.12);
+    border-color: rgba(214,177,92,.3);
+  }
+
+  .content {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .portfolio-panel,
+  .stats article,
+  .quick button {
+    border-radius: 14px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}
