@@ -1,0 +1,228 @@
+/* VESTORA — HOMEPAGE UPGRADE */
+
+#overview {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* Welcome hero */
+#overview .welcome {
+  position: relative;
+  overflow: hidden;
+  padding: 25px 28px;
+  margin-bottom: 22px;
+  border: 1px solid rgba(214,177,92,.24);
+  border-radius: 18px;
+  background:
+    radial-gradient(ellipse at 90% 10%, rgba(214,177,92,.15), transparent 45%),
+    linear-gradient(120deg,#171d2b,#101622);
+}
+
+#overview .welcome h1 {
+  color: #f7f5ef;
+  font-size: clamp(25px,3vw,34px);
+  letter-spacing: -1.2px;
+}
+
+#overview .welcome h1 span {
+  color: #f0d58d;
+}
+
+#overview .welcome p {
+  color: #aab3c3;
+  font-size: 12px;
+}
+
+#overview .welcome > small {
+  padding: 8px 11px;
+  border: 1px solid rgba(214,177,92,.25);
+  border-radius: 20px;
+  background: rgba(214,177,92,.08);
+  color: #e6c879;
+  font-size: 10px;
+}
+
+/* Four dashboard cards */
+#overview .dashboard-stats {
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 13px;
+  margin: 0 0 27px;
+}
+
+#overview .dashboard-stats article {
+  position: relative;
+  min-width: 0;
+  min-height: 125px;
+  padding: 20px;
+  overflow: hidden;
+}
+
+#overview .dashboard-stats article::after {
+  content: "";
+  position: absolute;
+  width: 90px;
+  height: 90px;
+  right: -38px;
+  bottom: -45px;
+  border-radius: 50%;
+  background: rgba(214,177,92,.07);
+  pointer-events: none;
+}
+
+#overview .dashboard-stats article h2 {
+  font-size: clamp(20px,2vw,27px);
+  overflow-wrap: anywhere;
+}
+
+#overview .dashboard-stats article p {
+  line-height: 1.5;
+}
+
+/* Quick actions */
+#overview .quick {
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 13px;
+  margin-bottom: 27px;
+}
+
+#overview .quick button {
+  position: relative;
+  min-height: 145px;
+  padding: 20px;
+  border: 1px solid rgba(214,177,92,.17);
+  border-radius: 15px;
+  background: linear-gradient(145deg,#171f2e,#101622);
+  color: #e4c477;
+  text-align: left;
+  transition: .25s ease;
+}
+
+#overview .quick button:hover {
+  transform: translateY(-4px);
+  border-color: rgba(214,177,92,.55);
+  box-shadow: 0 14px 30px rgba(0,0,0,.24);
+}
+
+#overview .quick button .vestora-icon {
+  width: 25px;
+  height: 25px;
+  color: #e4c477;
+}
+
+#overview .quick b {
+  margin-top: 17px;
+  font-size: 12px;
+  color: #f4f1e9;
+}
+
+#overview .quick small {
+  line-height: 1.5;
+  color: #929db0;
+}
+
+/* Section headings */
+#overview > h3 {
+  margin: 4px 0 15px;
+  color: #f1eee6;
+  font-size: 17px;
+  letter-spacing: -.3px;
+}
+
+/* Market preview */
+#overview .home-market-preview {
+  margin: 0 0 25px;
+  padding: 23px;
+  border: 1px solid rgba(214,177,92,.2);
+  border-radius: 17px;
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(214,177,92,.07),transparent 40%),
+    linear-gradient(145deg,#141d2b,#0d1420);
+}
+
+#overview .home-market-item {
+  min-height: 65px;
+  transition: .2s ease;
+}
+
+#overview .home-market-item:hover {
+  border-color: rgba(214,177,92,.5);
+  background: rgba(214,177,92,.08);
+}
+
+/* VST feature */
+#overview .vst-promo-home {
+  margin-top: 0;
+  border-radius: 18px;
+  box-shadow: 0 18px 45px rgba(0,0,0,.2);
+}
+
+#overview .vst-promo-copy h2 {
+  letter-spacing: -1px;
+}
+
+#overview .vst-market-btn {
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+/* Tablet */
+@media(max-width:1000px) {
+  #overview .dashboard-stats,
+  #overview .quick {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+}
+
+/* Mobile */
+@media(max-width:560px) {
+  #overview .welcome {
+    padding: 19px;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  #overview .welcome h1 {
+    font-size: 25px;
+  }
+
+  #overview .dashboard-stats {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 10px;
+  }
+
+  #overview .dashboard-stats article {
+    min-height: 112px;
+    padding: 15px;
+  }
+
+  #overview .dashboard-stats article h2 {
+    font-size: 21px;
+  }
+
+  #overview .quick {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 10px;
+  }
+
+  #overview .quick button {
+    min-height: 130px;
+    padding: 15px;
+  }
+
+  #overview .home-market-preview {
+    padding: 15px;
+  }
+
+  #overview .vst-promo-home {
+    margin-bottom: 10px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  #overview .quick button,
+  #overview .home-market-item {
+    transition: none;
+  }
+}
