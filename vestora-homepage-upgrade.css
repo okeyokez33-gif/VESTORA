@@ -1,0 +1,362 @@
+/* VESTORA — LUXURY HOMEPAGE UPGRADE */
+
+:root {
+  --vestora-gold: #d6b15c;
+  --vestora-gold-light: #f0d58d;
+  --vestora-bg: #080b13;
+  --vestora-panel: #111722;
+  --vestora-border: rgba(214,177,92,.2);
+}
+
+body {
+  background: var(--vestora-bg);
+}
+
+.content {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 34px 4vw;
+}
+
+/* Welcome section */
+#overview .welcome {
+  padding: 12px 0 28px;
+  border-bottom: 1px solid var(--vestora-border);
+  margin-bottom: 25px;
+}
+
+#overview .welcome h1 {
+  font-size: clamp(25px, 3vw, 36px);
+  letter-spacing: -.8px;
+  color: #fff;
+}
+
+#overview .welcome p {
+  color: #9ba5b7;
+  font-size: 13px;
+}
+
+#overview .welcome #date {
+  color: var(--vestora-gold-light);
+  font-size: 11px;
+}
+
+/* Wallet performance chart */
+#overview .portfolio-panel {
+  position: relative;
+  overflow: hidden;
+  padding: 25px;
+  margin: 0 0 24px;
+  border: 1px solid var(--vestora-border);
+  border-radius: 19px;
+  background:
+    radial-gradient(ellipse at 5% 0%, rgba(214,177,92,.12), transparent 45%),
+    linear-gradient(145deg, #151b27, #0d121c);
+  box-shadow: 0 18px 50px rgba(0,0,0,.25);
+}
+
+.portfolio-topline {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+}
+
+.portfolio-topline small {
+  color: var(--vestora-gold);
+  letter-spacing: 1.8px;
+  font-size: 10px;
+}
+
+.portfolio-topline h2 {
+  color: #fff;
+  font-size: clamp(30px, 4vw, 43px);
+  margin: 12px 0 5px;
+}
+
+.portfolio-topline p {
+  color: #929bad;
+  font-size: 12px;
+}
+
+.portfolio-live {
+  padding: 8px 11px;
+  border: 1px solid var(--vestora-border);
+  border-radius: 20px;
+  color: var(--vestora-gold-light);
+  font-size: 9px;
+}
+
+.portfolio-chart-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 20px 0 12px;
+}
+
+.portfolio-chart-toolbar button {
+  padding: 8px 13px;
+  border: 1px solid #ffffff16;
+  border-radius: 8px;
+  background: #ffffff08;
+  color: #aeb6c5;
+  font-size: 10px;
+}
+
+.portfolio-chart-toolbar button.selected,
+.portfolio-chart-toolbar button:hover {
+  border-color: var(--vestora-gold);
+  background: rgba(214,177,92,.15);
+  color: var(--vestora-gold-light);
+}
+
+.portfolio-chart-viewport {
+  width: 100%;
+  min-height: 220px;
+  overflow: hidden;
+}
+
+#portfolioChart {
+  display: block;
+  width: 100%;
+  min-height: 220px;
+}
+
+.portfolio-chart-foot {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  color: #7f899a;
+  font-size: 10px;
+  margin-top: 12px;
+}
+
+/* Dashboard balance cards */
+#overview .dashboard-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin: 22px 0 30px;
+}
+
+#overview .dashboard-stats article {
+  min-width: 0;
+  padding: 22px;
+  border: 1px solid var(--vestora-border);
+  border-radius: 15px;
+  background: linear-gradient(145deg, #151c28, #10151e);
+  transition: transform .2s ease, border-color .2s ease;
+}
+
+#overview .dashboard-stats article:hover {
+  transform: translateY(-3px);
+  border-color: rgba(214,177,92,.55);
+}
+
+#overview .dashboard-stats article.featured {
+  background:
+    radial-gradient(circle at 100% 0%, rgba(214,177,92,.2), transparent 55%),
+    linear-gradient(135deg, #292315, #171923);
+  border-color: rgba(214,177,92,.45);
+}
+
+#overview .dashboard-stats small {
+  color: var(--vestora-gold-light);
+  font-size: 9px;
+  letter-spacing: 1.3px;
+}
+
+#overview .dashboard-stats h2 {
+  color: #fff;
+  font-size: clamp(20px, 2.5vw, 29px);
+  margin: 15px 0 5px;
+  overflow-wrap: anywhere;
+}
+
+#overview .dashboard-stats p {
+  color: #929bad;
+  font-size: 10px;
+}
+
+/* Quick action cards */
+#overview > h3 {
+  color: #f4f1e8;
+  font-size: 17px;
+  margin: 28px 0 15px;
+}
+
+#overview .quick {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 13px;
+}
+
+#overview .quick button {
+  min-height: 135px;
+  padding: 19px;
+  border: 1px solid var(--vestora-border);
+  border-radius: 14px;
+  background: linear-gradient(145deg, #151b26, #10151e);
+  color: var(--vestora-gold);
+  transition: .2s ease;
+}
+
+#overview .quick button:hover {
+  transform: translateY(-3px);
+  border-color: var(--vestora-gold);
+  background: #1c2029;
+}
+
+#overview .quick button i {
+  color: var(--vestora-gold-light);
+}
+
+#overview .quick b {
+  color: #fff;
+}
+
+#overview .quick small {
+  color: #929bad;
+}
+
+/* Live markets preview */
+#overview .home-market-preview {
+  margin: 28px 0;
+  padding: 23px;
+  border: 1px solid var(--vestora-border);
+  border-radius: 17px;
+  background: linear-gradient(145deg, #141b27, #0e141e);
+}
+
+.home-market-heading small {
+  color: var(--vestora-gold);
+  letter-spacing: 1.8px;
+}
+
+.home-market-heading h3 {
+  color: #fff;
+  font-size: 22px;
+  margin: 8px 0;
+}
+
+.home-market-heading p {
+  color: #929bad;
+  font-size: 12px;
+}
+
+.home-market-heading button {
+  border: 1px solid var(--vestora-border);
+  background: rgba(214,177,92,.12);
+  color: var(--vestora-gold-light);
+  border-radius: 9px;
+  padding: 10px 14px;
+}
+
+.home-market-item {
+  border-color: #ffffff15;
+  background: #ffffff06;
+}
+
+.home-market-item:hover {
+  border-color: var(--vestora-gold);
+  background: rgba(214,177,92,.08);
+}
+
+/* VST feature section */
+#overview .vst-promo {
+  border: 1px solid rgba(214,177,92,.38);
+  border-radius: 18px;
+  background:
+    radial-gradient(ellipse at 10% 50%, rgba(214,177,92,.17), transparent 50%),
+    linear-gradient(120deg, #1b1a19, #111722 65%, #1a1720);
+}
+
+#overview .vst-coin-mark {
+  color: #241b09;
+  background: radial-gradient(circle at 35% 25%, #fff1bd, #d6ad50 55%, #79551e);
+  border-color: var(--vestora-gold-light);
+}
+
+#overview .vst-promo-copy h2 em {
+  color: var(--vestora-gold-light);
+}
+
+#overview .vst-market-btn {
+  border: 0;
+  background: linear-gradient(110deg, #b88a35, #f0d58d);
+  color: #17130a;
+}
+
+/* General gold refinements */
+#overview button:focus-visible {
+  outline: 2px solid var(--vestora-gold-light);
+  outline-offset: 3px;
+}
+
+/* Tablet */
+@media (max-width: 1050px) {
+  #overview .dashboard-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #overview .quick {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .content {
+    padding: 22px 15px;
+  }
+
+  #overview .welcome {
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  #overview .portfolio-panel {
+    padding: 17px;
+  }
+
+  #overview .portfolio-chart-viewport,
+  #portfolioChart {
+    min-height: 180px;
+  }
+
+  #overview .dashboard-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  #overview .dashboard-stats article {
+    padding: 15px;
+  }
+
+  #overview .quick {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  #overview .quick button {
+    min-height: 120px;
+    padding: 14px;
+  }
+
+  #overview .home-market-preview {
+    padding: 16px;
+  }
+
+  #overview .home-market-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  #overview .vst-promo {
+    grid-template-columns: 1fr;
+  }
+
+  .portfolio-chart-foot {
+    flex-direction: column;
+  }
+}
