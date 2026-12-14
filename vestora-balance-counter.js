@@ -1,84 +1,130 @@
-/* VESTORA — BALANCE COUNT-UP ANIMATION */
+/* VESTORA — FULL SCREEN NUMBER ANIMATIONS */
 (() => {
   "use strict";
 
-  const ids = [
-    "balance",
-    "balance2",
-    "portfolioBalance",
-    "vstBalance"
-  ];
+  const DURATION = 1300;
+  const NUMBER_PATTERN = /[-+]?\d[\d,]*(?:\.\d+)?/g;
+  let scanQueued = false;
 
-  const previous = new Map();
-  const duration = 1500;
+  function animateNumber(span, target) {
+    if (span.dataset.animating === "true") return;
 
-  function animate(el) {
-    if (!el || el.dataset.counting === "true") return;
+    const start = 0;
+    const decimals = (target.split(".")[1] || "").length;
+    const end = Number(target.replace(/,/g, ""));
 
-    const finalText = el.textContent.trim();
-    const match = finalText.match(/^([^0-9-]*)(-?[\d,]+(?:\.\d+)?)(.*)$/);
+    if (!Number.isFinite(end)) return;
 
-    if (!match) return;
-
-    const target = Number(match[2].replace(/,/g, ""));
-    if (!Number.isFinite(target)) return;
-
-    const decimals = (match[2].split(".")[1] || "").length;
-    const startValue = previous.has(el.id)
-      ? previous.get(el.id) : 0;
-
-    previous.set(el.id, target);
-
-    if (Math.abs(target - startValue) < 0.00000001) return;
-
-    el.dataset.counting = "true";
+    span.dataset.animating = "true";
     const startTime = performance.now();
 
-    function update(now) {
-      const progress = Math.min((now - startTime) / duration, 1);
+    function frame(now) {
+      const progress = Math.min((now - startTime) / DURATION, 1);
       const eased = 1 - Math.pow(1 - progress, 4);
-      const value = startValue + (target - startValue) * eased;
+      const value = start + (end - start) * eased;
 
-      const formatted = new Intl.NumberFormat("en-US", {
+      span.textContent = new Intl.NumberFormat("en-US", {
         minimumFractionDigits: decimals,
         maximumFractionDigits: decimals
       }).format(value);
 
-      el.textContent = match[1] + formatted + match[3];
-
       if (progress < 1) {
-        requestAnimationFrame(update);
+        requestAnimationFrame(frame);
       } else {
-        el.textContent = finalText;
-        delete el.dataset.counting;
+        span.textContent = target;
+        delete span.dataset.animating;
       }
     }
 
-    requestAnimationFrame(update);
+    requestAnimationFrame(frame);
   }
 
-  function init() {
-    ids.forEach(id => {
-      const el = document.getElementById(id);
-      if (!el) return;
+  function processTextNode(node) {
+    const parent = node.parentElement;
+    if (!parent || parent.closest(
+      "script, style, textarea, input, select, option, canvas, svg, [data-no-count], [data-v-count]"
+    )) return;
 
-      const observer = new MutationObserver(() => {
-        if (el.dataset.counting !== "true") animate(el);
-      });
+    const text = node.nodeValue;
+    if (!text || !/\d/.test(text)) return;
 
-      observer.observe(el, {
-        childList: true,
-        characterData: true,
-        subtree: true
-      });
+    const matches = [...text.matchAll(NUMBER_PATTERN)];
+    if (!matches.length) return;
 
-      if (el.textContent.trim()) animate(el);
+    const fragment = document.createDocumentFragment();
+    let lastIndex = 0;
+
+    matches.forEach(match => {
+      const value = match[0];
+      const number = Number(value.replace(/,/g, ""));
+
+      if (!Number.isFinite(number)) return;
+
+      fragment.appendChild(
+        document.createTextNode(text.slice(lastIndex, match.index))
+      );
+
+      const span = document.createElement("span");
+      span.dataset.vCount = "true";
+      span.textContent = value;
+      fragment.appendChild(span);
+
+      lastIndex = match.index + value.length;
+
+      animateNumber(span, value);
     });
+
+    fragment.appendChild(document.createTextNode(text.slice(lastIndex)));
+    node.parentNode.replaceChild(fragment, node);
+  }
+
+  function scanScreen() {
+    scanQueued = false;
+
+    const walker = document.createTreeWalker(
+      document.body,
+      NodeFilter.SHOW_TEXT
+    );
+
+    const nodes = [];
+    let node;
+
+    while ((node = walker.nextNode())) {
+      nodes.push(node);
+    }
+
+    nodes.forEach(processTextNode);
+  }
+
+  function queueScan() {
+    if (scanQueued) return;
+    scanQueued = true;
+    requestAnimationFrame(scanScreen);
+  }
+
+  function start() {
+    queueScan();
+
+    const observer = new MutationObserver(queueScan);
+    observer.observe(document.body, {
+      childList: true,
+      characterData: true,
+      subtree: true
+    });
+
+    // Recheck the screen after navigation and clicks.
+    document.addEventListener("click", () => {
+      setTimeout(queueScan, 100);
+      setTimeout(queueScan, 500);
+    }, true);
+
+    window.addEventListener("popstate", queueScan);
+    window.addEventListener("hashchange", queueScan);
   }
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", init);
+    document.addEventListener("DOMContentLoaded", start);
   } else {
-    init();
+    start();
   }
 })();
