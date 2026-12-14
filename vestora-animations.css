@@ -1,0 +1,97 @@
+/* VESTORA — MOTION ONLY
+   Keeps the existing layout, colours, typography and application logic.
+*/
+@keyframes vstPageEnter {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes vstSoftReveal {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes vstChartReveal {
+  from { opacity: .35; transform: scaleY(.96); transform-origin: bottom; }
+  to   { opacity: 1; transform: scaleY(1); transform-origin: bottom; }
+}
+
+/* Smooth page-to-page entrance when the existing navigation changes pages. */
+.app .page:not(.hide) {
+  animation: vstPageEnter .42s cubic-bezier(.2,.7,.25,1) both;
+}
+.app .page:not(.hide) > * {
+  animation: vstSoftReveal .48s cubic-bezier(.2,.7,.25,1) both;
+}
+.app .page:not(.hide) > *:nth-child(2) { animation-delay: .04s; }
+.app .page:not(.hide) > *:nth-child(3) { animation-delay: .08s; }
+.app .page:not(.hide) > *:nth-child(4) { animation-delay: .12s; }
+.app .page:not(.hide) > *:nth-child(5) { animation-delay: .16s; }
+.app .page:not(.hide) > *:nth-child(6) { animation-delay: .20s; }
+
+/* Stagger the main dashboard's existing cards without changing their appearance. */
+#overview .dashboard-stats article,
+#overview .quick button,
+#overview .home-market-item {
+  animation: vstSoftReveal .48s cubic-bezier(.2,.7,.25,1) both;
+}
+#overview .dashboard-stats article:nth-child(2),
+#overview .quick button:nth-child(2) { animation-delay: .05s; }
+#overview .dashboard-stats article:nth-child(3),
+#overview .quick button:nth-child(3) { animation-delay: .10s; }
+#overview .dashboard-stats article:nth-child(4),
+#overview .quick button:nth-child(4) { animation-delay: .15s; }
+
+/* Let charts and content settle in smoothly. */
+.portfolio-chart-viewport,
+#vestoraPriceChart,
+.market-main,
+.market-side {
+  animation: vstChartReveal .55s ease-out both;
+}
+
+/* Subtle interaction feedback; preserve the current colours and styling. */
+.app button,
+.app a,
+.app .stats article,
+.app .quick button,
+.app .panel,
+.app .portfolio-panel {
+  transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+.app .quick button:hover,
+.app .dashboard-stats article:hover,
+.app .home-market-item:hover {
+  transform: translateY(-3px);
+}
+.app button:active {
+  transform: scale(.985);
+}
+
+/* Hide the unwanted floating command dock/window only.
+   The existing sidebar navigation remains in place. */
+.vc-dock,
+.vc-command-window {
+  display: none !important;
+}
+body { padding-bottom: 0 !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .app .page:not(.hide),
+  .app .page:not(.hide) > *,
+  #overview .dashboard-stats article,
+  #overview .quick button,
+  #overview .home-market-item,
+  .portfolio-chart-viewport,
+  #vestoraPriceChart,
+  .market-main,
+  .market-side {
+    animation: none !important;
+  }
+  .app button,
+  .app a,
+  .app .stats article,
+  .app .quick button,
+  .app .panel,
+  .app .portfolio-panel {
+    transition: none !important;
+  }
+}
