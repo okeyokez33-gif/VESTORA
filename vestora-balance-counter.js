@@ -1,85 +1,150 @@
-/* VESTORA — FULL SCREEN NUMBER ANIMATIONS */
+/* VESTORA — SMART COUNT-UP ANIMATIONS */
 (() => {
   "use strict";
 
-  const DURATION = 1300;
-  const NUMBER_PATTERN = /[-+]?\d[\d,]*(?:\.\d+)?/g;
-  let scanQueued = false;
+  const DURATION = 450;
+  const values = new Map();
+  let scanPending = false;
 
-  function animateNumber(span, target) {
-    if (span.dataset.animating === "true") return;
+  const numberPattern = /[-+]?\d[\d,]*(?:\.\d+)?/g;
 
-    const start = 0;
-    const decimals = (target.split(".")[1] || "").length;
-    const end = Number(target.replace(/,/g, ""));
+  function getKey(parent, index, originalText) {
+    const row = parent.closest(
+      "[data-coin], .home-market-item, .market-coin-row, [id]"
+    );
 
-    if (!Number.isFinite(end)) return;
+    let identity = "general";
 
-    span.dataset.animating = "true";
-    const startTime = performance.now();
+    if (row) {
+      identity =
+        row.dataset.coin ||
+        row.id ||
+        row.textContent.replace(numberPattern, "").trim();
+    }
 
-    function frame(now) {
-      const progress = Math.min((now - startTime) / DURATION, 1);
-      const eased = 1 - Math.pow(1 - progress, 4);
-      const value = start + (end - start) * eased;
+    const label = originalText.replace(numberPattern, "").trim();
 
-      span.textContent = new Intl.NumberFormat("en-US", {
-        minimumFractionDigits: decimals,
-        maximumFractionDigits: decimals
-      }).format(value);
+    return identity + "|" + label + "|" + index;
+  }
+
+  function format(value, decimals) {
+    return new Intl.NumberFormat("en-US", {
+      minimumFractionDigits: decimals,
+      maximumFractionDigits: decimals
+    }).format(value);
+  }
+
+  function animate(span, targetText, key, replay = false) {
+    const target = Number(targetText.replace(/,/g, ""));
+
+    if (!Number.isFinite(target)) return;
+
+    const decimals =
+      (targetText.split(".")[1] || "").length;
+
+    let record = values.get(key);
+
+    if (!record) {
+      record = {
+        current: replay ? target : 0,
+        target,
+        frame: null
+      };
+      values.set(key, record);
+    }
+
+    if (record.frame !== null) {
+      cancelAnimationFrame(record.frame);
+      record.frame = null;
+    }
+
+    const start = replay ? 0 : record.current;
+    const difference = target - start;
+
+    record.target = target;
+
+    if (Math.abs(difference) < 0.00000001) {
+      record.current = target;
+      span.textContent = targetText;
+      return;
+    }
+
+    const started = performance.now();
+
+    function step(now) {
+      const progress = Math.min(
+        (now - started) / DURATION,
+        1
+      );
+
+      const eased = 1 - Math.pow(1 - progress, 3);
+
+      const current = start + difference * eased;
+
+      record.current = current;
+      span.textContent = format(current, decimals);
 
       if (progress < 1) {
-        requestAnimationFrame(frame);
+        record.frame = requestAnimationFrame(step);
       } else {
-        span.textContent = target;
-        delete span.dataset.animating;
+        record.current = target;
+        record.frame = null;
+        span.textContent = targetText;
       }
     }
 
-    requestAnimationFrame(frame);
+    record.frame = requestAnimationFrame(step);
   }
 
-  function processTextNode(node) {
+  function processNode(node) {
     const parent = node.parentElement;
+
     if (!parent || parent.closest(
-      "script, style, textarea, input, select, option, canvas, svg, [data-no-count], [data-v-count]"
+      "script, style, textarea, input, select, option, canvas, svg, [data-v-count]"
     )) return;
 
-    const text = node.nodeValue;
-    if (!text || !/\d/.test(text)) return;
+    const originalText = node.nodeValue;
 
-    const matches = [...text.matchAll(NUMBER_PATTERN)];
+    if (!originalText || !/\d/.test(originalText)) return;
+
+    const matches = [...originalText.matchAll(numberPattern)];
+
     if (!matches.length) return;
 
     const fragment = document.createDocumentFragment();
-    let lastIndex = 0;
+    let last = 0;
 
-    matches.forEach(match => {
+    matches.forEach((match, index) => {
       const value = match[0];
-      const number = Number(value.replace(/,/g, ""));
-
-      if (!Number.isFinite(number)) return;
 
       fragment.appendChild(
-        document.createTextNode(text.slice(lastIndex, match.index))
+        document.createTextNode(
+          originalText.slice(last, match.index)
+        )
       );
 
       const span = document.createElement("span");
+      const key = getKey(parent, index, originalText);
+
       span.dataset.vCount = "true";
       span.textContent = value;
+
       fragment.appendChild(span);
 
-      lastIndex = match.index + value.length;
+      animate(span, value, key);
 
-      animateNumber(span, value);
+      last = match.index + value.length;
     });
 
-    fragment.appendChild(document.createTextNode(text.slice(lastIndex)));
+    fragment.appendChild(
+      document.createTextNode(originalText.slice(last))
+    );
+
     node.parentNode.replaceChild(fragment, node);
   }
 
-  function scanScreen() {
-    scanQueued = false;
+  function scan() {
+    scanPending = false;
 
     const walker = document.createTreeWalker(
       document.body,
@@ -93,33 +158,53 @@
       nodes.push(node);
     }
 
-    nodes.forEach(processTextNode);
+    nodes.forEach(processNode);
   }
 
   function queueScan() {
-    if (scanQueued) return;
-    scanQueued = true;
-    requestAnimationFrame(scanScreen);
+    if (scanPending) return;
+
+    scanPending = true;
+    requestAnimationFrame(scan);
+  }
+
+  function replayVisibleNumbers() {
+    document.querySelectorAll(
+      ".page:not(.hide) [data-v-count], .admin-subview:not(.hide) [data-v-count]"
+    ).forEach(span => {
+      const parent = span.parentElement;
+      if (!parent) return;
+
+      const key = getKey(parent, 0, span.textContent);
+      const target = span.textContent;
+
+      animate(span, target, key, true);
+    });
   }
 
   function start() {
     queueScan();
 
     const observer = new MutationObserver(queueScan);
+
     observer.observe(document.body, {
       childList: true,
       characterData: true,
       subtree: true
     });
 
-    // Recheck the screen after navigation and clicks.
-    document.addEventListener("click", () => {
-      setTimeout(queueScan, 100);
-      setTimeout(queueScan, 500);
-    }, true);
+    document.addEventListener("click", event => {
+      const navigation = event.target.closest(
+        "[data-page], [data-go], [data-admin-view], [data-admin-back]"
+      );
 
-    window.addEventListener("popstate", queueScan);
-    window.addEventListener("hashchange", queueScan);
+      if (!navigation) return;
+
+      setTimeout(() => {
+        queueScan();
+        replayVisibleNumbers();
+      }, 180);
+    }, true);
   }
 
   if (document.readyState === "loading") {
