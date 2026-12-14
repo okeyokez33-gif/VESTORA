@@ -1,0 +1,111 @@
+/* VESTORA — Dashboard V14 + Glass Navigation refresh
+   Presentation-only layer. Existing IDs, data attributes and application logic remain intact. */
+:root{
+  --v14-bg:#101014;--v14-panel:#19191f;--v14-panel-2:#202027;
+  --v14-line:rgba(255,255,255,.09);--v14-text:#f7f5f2;--v14-muted:#a3a0a0;
+  --v14-accent:#ff6548;--v14-accent-2:#ff8a68;--v14-glass:rgba(30,29,34,.76);
+}
+body{background:var(--v14-bg)!important;color:var(--v14-text)}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 78% 0%,rgba(255,101,72,.10),transparent 34%),radial-gradient(ellipse at 5% 85%,rgba(255,138,104,.055),transparent 32%)}
+.glow{opacity:.07!important}
+.app{display:block!important;min-height:100vh!important;background:transparent}
+.app>aside{position:sticky!important;top:0;z-index:100;display:flex!important;align-items:center;gap:28px;width:100%!important;height:76px;padding:0 clamp(18px,4vw,58px)!important;border:0!important;border-bottom:1px solid var(--v14-line)!important;background:rgba(16,16,20,.84)!important;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+.app>aside .brand{flex:0 0 auto;margin:0!important;font-size:17px!important;letter-spacing:1.5px;color:#fff}
+.app>aside .brand b{width:34px;height:34px;border-radius:11px;background:linear-gradient(145deg,#ff8a68,#e84932)!important;box-shadow:0 5px 18px #ff654833!important;color:#fff}
+.app>aside .sidehead{display:none!important}
+.app>aside nav{display:flex!important;align-items:center;gap:5px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}
+.app>aside nav::-webkit-scrollbar{display:none}
+.app>aside nav button{display:flex!important;align-items:center;justify-content:center;gap:8px;flex:0 0 auto;padding:11px 14px!important;border:1px solid transparent!important;border-radius:13px!important;background:transparent!important;color:#a7a3a3!important;font-size:12px!important;font-weight:600;white-space:nowrap;transition:background .2s,border-color .2s,color .2s}
+.app>aside nav button .vestora-icon{width:17px;height:17px}
+.app>aside nav button:hover{color:#fff!important;background:#ffffff0a!important}
+.app>aside nav button.active{color:#fff!important;border-color:#ff765633!important;background:linear-gradient(120deg,#ff654822,#ff65480b)!important;box-shadow:inset 0 0 0 1px #ff65480a}
+.app>aside nav button.active .vestora-icon{color:var(--v14-accent-2)}
+.work{min-width:0!important;width:100%;background:transparent!important}
+.work>header{height:82px!important;padding:0 clamp(18px,4vw,58px)!important;border-bottom:1px solid var(--v14-line)!important;background:transparent!important}
+.work>header small{color:#ff9a80!important;font-size:9px!important;letter-spacing:1.7px}
+.work>header h2{color:#fff!important;font-size:22px!important;letter-spacing:-.5px}
+.work>header #avatar{border:1px solid #ff8a684c!important;background:linear-gradient(145deg,#ff8a68,#e84932)!important;color:white!important}
+.content{max-width:1500px!important;padding:32px clamp(18px,4vw,58px) 110px!important}
+#overview .welcome{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding:10px 0 25px!important;margin:0 0 22px!important;border:0!important;border-bottom:1px solid var(--v14-line)!important;border-radius:0!important;background:transparent!important}
+#overview .welcome h1{font-size:clamp(27px,3.4vw,42px)!important;letter-spacing:-1.6px!important;color:#fff!important}
+#overview .welcome h1 span{color:var(--v14-accent-2)!important}
+#overview .welcome p{color:var(--v14-muted)!important;font-size:13px!important}
+#overview .welcome #date{color:#aaa4a2!important;font-size:11px}
+#overview .portfolio-panel{padding:26px!important;border:1px solid var(--v14-line)!important;border-radius:23px!important;background:linear-gradient(145deg,#222127,#17171c 72%)!important;box-shadow:0 18px 50px #0004!important}
+.portfolio-topline small{color:#ff9a80!important}
+.portfolio-topline h2{font-size:clamp(32px,4vw,46px)!important;letter-spacing:-1.7px!important}
+.portfolio-live{border-color:#ff80604d!important;background:#ff654817!important;color:#ffad98!important}
+.portfolio-chart-toolbar button{border-radius:20px!important;background:#ffffff08!important;color:#b5b0b0!important}
+.portfolio-chart-toolbar button.selected,.portfolio-chart-toolbar button:hover{border-color:#ff765688!important;background:#ff654822!important;color:#ffb09b!important}
+.portfolio-chart-foot{border-color:var(--v14-line)!important;color:#858080!important}
+#overview .dashboard-stats{gap:14px!important}
+#overview .dashboard-stats article{position:relative;min-height:140px;padding:22px!important;border:1px solid var(--v14-line)!important;border-radius:20px!important;background:linear-gradient(145deg,#222127,#19191f)!important;box-shadow:0 12px 32px #0002;transition:transform .22s,border-color .22s}
+#overview .dashboard-stats article:hover{transform:translateY(-3px);border-color:#ff806055!important}
+#overview .dashboard-stats article.featured{border-color:#ff80604d!important;background:radial-gradient(circle at 100% 0%,#ff65482c,transparent 55%),linear-gradient(145deg,#30211f,#1d1a1d)!important}
+#overview .dashboard-stats article small{color:#aaa4a2!important;letter-spacing:1.4px}
+#overview .dashboard-stats article h2{color:#fff!important;font-size:clamp(22px,2.5vw,32px)!important;letter-spacing:-.8px}
+#overview .dashboard-stats article.featured h2{color:#ff9a80!important}
+#overview .dashboard-stats article.vst-balance-card{border-color:#ff80604d!important;background:linear-gradient(145deg,#2b211f,#1a191d)!important}
+#overview .dashboard-stats article.vst-balance-card h2{color:#ffad98!important}
+#overview .dashboard-stats article p{color:#969090!important}
+#overview>h3{margin:30px 0 15px!important;color:#f7f5f2!important;font-size:19px!important;letter-spacing:-.4px}
+#overview .quick{gap:13px!important}
+#overview .quick button{min-height:132px!important;padding:20px!important;align-items:flex-start!important;border:1px solid var(--v14-line)!important;border-radius:19px!important;background:linear-gradient(145deg,#222127,#19191f)!important;color:#ff9a80!important;transition:transform .2s,border-color .2s,background .2s}
+#overview .quick button:hover{transform:translateY(-4px);border-color:#ff806066!important;background:linear-gradient(145deg,#2b2425,#1d1b20)!important}
+#overview .quick button .vestora-icon{color:#ff947b!important;width:23px;height:23px}
+#overview .quick b{color:#f8f5f3!important;font-size:13px!important}
+#overview .quick small{color:#999393!important}
+#overview .home-market-preview{padding:24px!important;border:1px solid var(--v14-line)!important;border-radius:22px!important;background:linear-gradient(145deg,#222127,#18181e)!important}
+#overview .home-market-heading small{color:#ff9a80!important}
+#overview .home-market-heading h3{color:#fff!important;font-size:22px!important}
+#overview .home-market-heading p{color:#a49e9e!important}
+#overview .home-market-heading button{border:1px solid #ff80604d!important;border-radius:12px!important;background:#ff654817!important;color:#ffad98!important}
+#overview .home-market-item{border:1px solid var(--v14-line)!important;border-radius:15px!important;background:#ffffff05!important}
+#overview .home-market-item:hover{border-color:#ff806066!important;background:#ff654812!important}
+#overview .home-market-coin strong,#overview .home-market-price strong{color:#f7f5f2!important}
+#overview .vst-promo{border:1px solid #ff80604d!important;border-radius:22px!important;background:radial-gradient(ellipse at 8% 45%,#ff65482a,transparent 48%),linear-gradient(120deg,#2a201f,#1c1b21 65%,#21191b)!important}
+#overview .vst-eyebrow{color:#ffad98!important}
+#overview .vst-promo-copy h2{color:#fff!important}
+#overview .vst-promo-copy h2 em{color:#ffad98!important}
+#overview .vst-tags span{border-color:#ff80604d!important;background:#ff654817!important;color:#ffb09b!important}
+#overview .vst-market-btn{border:0!important;border-radius:12px!important;background:linear-gradient(110deg,#e94f39,#ff8a68)!important;color:#fff!important}
+#overview .vst-disclaimer{color:#a39a99!important}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #ff8a68!important;outline-offset:3px}
+@media(max-width:850px){
+ .app>aside{gap:14px;padding:0 18px!important}
+ .app>aside nav button{padding:10px 11px!important}
+ .content{padding:25px 20px 100px!important}
+}
+@media(max-width:600px){
+ .app{padding:0 0 calc(95px + env(safe-area-inset-bottom))!important}
+ .app>aside{position:fixed!important;top:auto!important;bottom:12px!important;left:12px!important;right:12px!important;width:auto!important;height:72px!important;min-height:72px!important;padding:8px 9px calc(8px + env(safe-area-inset-bottom))!important;border:1px solid #ffffff20!important;border-radius:23px!important;background:rgba(34,32,37,.82)!important;box-shadow:0 16px 50px #0009,inset 0 1px #ffffff16!important;backdrop-filter:blur(24px) saturate(150%)!important;-webkit-backdrop-filter:blur(24px) saturate(150%)!important}
+ .app>aside .brand,.app>aside .sidehead{display:none!important}
+ .app>aside nav{justify-content:space-around!important;gap:3px!important;overflow:visible!important}
+ .app>aside nav button{position:relative;flex:1 1 0!important;min-width:0!important;min-height:51px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important;padding:5px 2px!important;border-radius:15px!important;font-size:9px!important;line-height:1.1!important}
+ .app>aside nav button .vestora-icon{display:block!important;width:19px!important;height:19px!important}
+ .app>aside nav button.active{background:linear-gradient(145deg,#ff65482b,#ff65480d)!important;color:#fff!important}
+ .app>aside nav button.active:before{content:"";position:absolute;top:0;left:30%;right:30%;height:2px;border-radius:3px;background:#ff8a68;box-shadow:0 0 12px #ff8a68}
+ .work>header{height:72px!important;padding:0 17px!important}
+ .work>header small{font-size:8px!important}
+ .work>header h2{font-size:19px!important}
+ .content{padding:22px 15px 35px!important}
+ #overview .welcome{align-items:flex-start!important;flex-direction:column!important;padding:5px 0 19px!important}
+ #overview .welcome h1{font-size:27px!important}
+ #overview .portfolio-panel{padding:17px!important;border-radius:19px!important}
+ .portfolio-topline{gap:8px!important}
+ .portfolio-live{font-size:8px!important;padding:7px 8px!important}
+ .portfolio-chart-viewport{min-height:180px!important}
+ #overview .dashboard-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+ #overview .dashboard-stats article{min-height:112px!important;padding:15px!important;border-radius:16px!important}
+ #overview .dashboard-stats article h2{font-size:20px!important}
+ #overview .dashboard-stats article small{font-size:8px!important}
+ #overview .dashboard-stats article p{font-size:9px!important}
+ #overview .quick{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+ #overview .quick button{min-height:118px!important;padding:15px!important;border-radius:16px!important}
+ #overview .home-market-preview{padding:16px!important;border-radius:18px!important}
+ #overview .home-market-heading{align-items:flex-start!important;flex-direction:column!important}
+ #overview .vst-promo{grid-template-columns:1fr!important;padding:17px!important}
+ #overview .vst-promo-art{min-height:115px!important}
+ .portfolio-chart-foot{flex-direction:column!important;align-items:flex-start!important}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
