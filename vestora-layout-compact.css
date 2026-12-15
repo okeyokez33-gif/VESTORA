@@ -1,0 +1,295 @@
+/* ==========================================
+   VESTORA — PREMIUM COMPACT LAYOUT
+   Full width | Reduced spacing | Responsive
+   ========================================== */
+
+:root {
+  --layout-gap: 14px;
+  --layout-gutter: clamp(15px, 2vw, 32px);
+}
+
+/* MAIN WORKSPACE */
+.app {
+  width: 100%;
+  grid-template-columns: 224px minmax(0, 1fr);
+}
+
+.work {
+  min-width: 0;
+  width: 100%;
+}
+
+.content {
+  width: 100%;
+  max-width: none;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 22px var(--layout-gutter) 28px;
+}
+
+.page {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  margin: 0;
+}
+
+.page > * {
+  min-width: 0;
+}
+
+/* HEADER */
+header {
+  height: 72px;
+  padding-left: var(--layout-gutter);
+  padding-right: var(--layout-gutter);
+  box-sizing: border-box;
+}
+
+/* DASHBOARD */
+.welcome {
+  margin-bottom: 12px;
+  gap: 12px;
+}
+
+.welcome p,
+.page > p {
+  margin-top: 4px;
+  margin-bottom: 12px;
+}
+
+.notice {
+  margin: 14px 0;
+  padding: 13px 15px;
+}
+
+.stats,
+.quick {
+  gap: var(--layout-gap);
+}
+
+.stats article {
+  min-width: 0;
+  padding: 17px;
+}
+
+.stats h2,
+.wallet h2 {
+  margin-top: 10px;
+}
+
+.quick button {
+  min-height: 100px;
+  padding: 16px;
+}
+
+/* WALLET AND GENERAL PANELS */
+.wallet,
+.panel {
+  max-width: none;
+  min-width: 0;
+}
+
+.wallet,
+.panel,
+.table {
+  box-sizing: border-box;
+}
+
+.panel {
+  margin-top: 14px;
+}
+
+.table {
+  width: 100%;
+  margin-top: 12px;
+  padding: 13px;
+  overflow-x: auto;
+}
+
+/* ADMIN PANEL */
+#admin,
+#adminDashboardHome,
+.admin-dashboard-home,
+.admin-subview {
+  width: 100%;
+  max-width: none;
+  margin-left: 0;
+  margin-right: 0;
+  box-sizing: border-box;
+}
+
+.admin-dashboard-intro {
+  margin-bottom: 14px;
+}
+
+.admin-dashboard-grid {
+  display: grid;
+  width: 100%;
+  grid-template-columns:
+    repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: var(--layout-gap);
+  margin-top: 14px;
+}
+
+.admin-dashboard-card {
+  min-height: 78px;
+  padding: 15px 17px;
+}
+
+#admin .panel,
+#admin .table,
+#admin [class*="message"],
+#admin [class*="feedback"] {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+#admin .panel {
+  margin-top: 14px;
+}
+
+.balance-customer-selected {
+  margin-top: 14px;
+}
+
+/* MARKETS */
+.vestora-markets {
+  width: 100%;
+  max-width: none;
+}
+
+.market-heading {
+  margin-bottom: 13px;
+}
+
+.market-ticker {
+  margin-bottom: 12px;
+  padding: 10px 14px;
+}
+
+.market-layout {
+  width: 100%;
+  grid-template-columns:
+    minmax(0, 2.1fr) minmax(280px, .9fr);
+  gap: 12px;
+  align-items: stretch;
+}
+
+.market-main,
+.market-side {
+  min-width: 0;
+}
+
+.market-main {
+  padding: 15px;
+}
+
+.market-side {
+  padding: 12px;
+}
+
+.market-chart {
+  width: 100%;
+  height: clamp(340px, 42vw, 520px);
+}
+
+.market-stats {
+  margin-top: 8px;
+  padding: 13px 0;
+}
+
+.chart-toolbar {
+  padding-top: 10px;
+}
+
+/* SETTINGS */
+.lux-settings-grid {
+  gap: var(--layout-gap);
+}
+
+/* LARGE SCREENS */
+@media (min-width: 1500px) {
+  .app {
+    grid-template-columns: 238px minmax(0, 1fr);
+  }
+
+  .content {
+    padding-left: 36px;
+    padding-right: 36px;
+  }
+
+  .market-layout {
+    grid-template-columns:
+      minmax(0, 2.25fr) minmax(320px, .85fr);
+  }
+}
+
+/* TABLETS */
+@media (max-width: 1050px) {
+  .market-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .market-chart {
+    height: 350px;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 760px) {
+  .content {
+    padding: 17px 14px 24px;
+  }
+
+  header {
+    height: 66px;
+    padding: 0 14px;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stats article:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .quick {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .admin-dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .market-chart {
+    height: 320px;
+  }
+}
+
+/* SMALL PHONES */
+@media (max-width: 430px) {
+  .stats,
+  .quick {
+    gap: 9px;
+  }
+
+  .stats article {
+    padding: 13px;
+  }
+
+  .quick button {
+    padding: 13px;
+  }
+
+  .market-main {
+    padding: 11px;
+  }
+
+  .market-chart {
+    height: 280px;
+  }
+}
