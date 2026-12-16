@@ -1,20 +1,53 @@
-VESTORA Command Centre upgrade
+VESTORA NOTIFICATIONS — INSTALLATION
 
-Upload these two files to the root of your GitHub repository:
-- vestora-command-centre.css
-- vestora-command-centre.js
+Files
+- vestora-notifications.sql
+- vestora-notifications.js
+- vestora-notifications.css
 
-Then edit index.html:
+IMPORTANT
+This is an additive notification module. It does not replace index.html, app.js,
+markets.js, your chart, coin search, animation files, or Supabase config.
+The SQL creates the notifications table and an admin-only announcement RPC.
+No service-role key is required or included.
 
-1. In the <head>, directly below:
-   <link rel="stylesheet" href="vestora-homepage-upgrade.css">
-   add:
-   <link rel="stylesheet" href="vestora-command-centre.css">
+STEP 1 — Supabase
+1. Open Supabase Dashboard for the VESTORA project.
+2. Open SQL Editor → New query.
+3. Paste all of vestora-notifications.sql and click Run.
+4. Confirm it completes without an error.
 
-2. Near the bottom, directly below:
-   <script src="vestora-settings.js"></script>
-   add:
-   <script src="vestora-command-centre.js"></script>
+STEP 2 — GitHub
+Upload vestora-notifications.js and vestora-notifications.css to the ROOT
+of the same VESTORA GitHub repository (the same level as app.js and config.js).
 
-Do not replace app.js, markets.js, vestora-settings.js, config.js, or any Supabase settings.
-The existing Settings profile upload remains in place. The new script displays that saved photo prominently on the dashboard, adds the bottom navigation dock, draggable dashboard panels, and a draggable/resizable Command Centre window.
+STEP 3 — Connect the two files
+In index.html, add this line in the <head> section, after your existing stylesheet:
+<link rel="stylesheet" href="vestora-notifications.css">
+
+At the bottom of index.html, add this script AFTER app.js and the other
+existing VESTORA scripts:
+<script src="vestora-notifications.js"></script>
+
+Do not delete or replace any existing script tags.
+
+STEP 4 — Deploy and test
+Wait for Render to finish deploying, then sign out and sign back in.
+The bell appears in the top header. Open it to view notifications.
+If your account has role='admin' in public.user_roles, the announcement
+composer appears at the bottom of the panel. Send a short test announcement.
+Sign in with a separate customer account to confirm it appears there.
+
+SECURITY NOTES
+- Users can read only their own notification rows.
+- Users can update only their own read status.
+- The announcement function checks public.user_roles for role='admin'
+  before sending to all auth.users.
+- No direct browser insert/delete permission is granted.
+- This first release supports in-app notifications and admin announcements.
+  Push notifications and automatic deposit/withdrawal event alerts are a later phase.
+
+ROLLBACK
+Remove only the two added <link>/<script> lines and delete the two uploaded
+notification asset files if needed. The SQL table/function can remain unused;
+dropping them is optional and should be done only if you want to remove data.
