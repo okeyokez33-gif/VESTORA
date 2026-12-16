@@ -1,4 +1,4 @@
-/* VESTORA Notifications v2 — Admin Panel announcements */
+/* VESTORA Notifications — Stable Authentication + Admin Announcements */
 (() => {
   "use strict";
 
@@ -8,53 +8,63 @@
   const cfg = window.VESTORA_CONFIG;
 
   if (!cfg?.SUPABASE_URL || !cfg?.SUPABASE_ANON_KEY || !window.supabase?.createClient) {
-    console.warn("[VESTORA Notifications] Supabase config not found.");
+    console.error("[VESTORA] Notification configuration missing.");
     return;
   }
 
-  const client = window.VESTORA_SUPABASE || window.supabase.createClient(
-    cfg.SUPABASE_URL,
-    cfg.SUPABASE_ANON_KEY,
-    {
-      auth: {
-        persistSession: true,
-        autoRefreshToken: false,
-        detectSessionInUrl: false
+  // Reuse the main VESTORA Supabase client.
+  const client = window.VESTORA_SUPABASE ||
+    window.supabase.createClient(
+      cfg.SUPABASE_URL,
+      cfg.SUPABASE_ANON_KEY,
+      {
+        auth: {
+          persistSession: true,
+          autoRefreshToken: true,
+          detectSessionInUrl: false
+        }
       }
-    }
-  );
+    );
 
   const state = {
     user: null,
     role: "customer",
     rows: [],
     open: false,
-    busy: false
+    busy: false,
+    requestId: 0
   };
 
-  const $ = (s, root = document) => root.querySelector(s);
+  const $ = (selector, root = document) =>
+    root.querySelector(selector);
 
-  const esc = (v) => String(v ?? "").replace(/[&<>"']/g, c => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  }[c]));
+  const esc = value =>
+    String(value ?? "").replace(/[&<>"']/g, char => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    }[char]));
 
-  const timeAgo = (value) => {
-    const d = new Date(value);
-    const seconds = Math.max(0, Math.floor((Date.now() - d.getTime()) / 1000));
+  function timeAgo(value) {
+    const date = new Date(value);
+    const seconds = Math.max(
+      0,
+      Math.floor((Date.now() - date.getTime()) / 1000)
+    );
 
     if (seconds < 60) return "Just now";
     if (seconds < 3600) return `${Math.floor(seconds / 60)}m ago`;
     if (seconds < 86400) return `${Math.floor(seconds / 3600)}h ago`;
     if (seconds < 604800) return `${Math.floor(seconds / 86400)}d ago`;
 
-    return d.toLocaleDateString();
-  };
+    return date.toLocaleDateString();
+  }
 
-  /* ADMIN ANNOUNCEMENTS */
+  /* --------------------------------------------------
+     ADMIN ANNOUNCEMENTS
+  -------------------------------------------------- */
 
   function ensureAdminUI() {
     if (state.role !== "admin") return;
@@ -78,7 +88,7 @@
 
         <span class="admin-card-copy">
           <strong>Announcements</strong>
-          <small>Send updates and notices to all VESTORA users</small>
+          <small>Send updates to all VESTORA users</small>
         </span>
 
         <span class="admin-card-arrow">
@@ -101,7 +111,11 @@
       view.className = "admin-subview hide";
 
       view.innerHTML = `
-        <button type="button" class="admin-back-button" id="vnAdminBack">
+        <button
+          type="button"
+          class="admin-back-button"
+          id="vnAdminBack"
+        >
           <i class="vestora-icon" data-lucide="arrow-left"></i>
           Back to Admin Dashboard
         </button>
@@ -113,7 +127,7 @@
           <h3>Send an announcement</h3>
 
           <p class="fine">
-            This message will be delivered to every registered VESTORA user.
+            Send an update directly to VESTORA users.
           </p>
 
           <label>
@@ -131,7 +145,7 @@
               id="vnAdminMessage"
               maxlength="1000"
               rows="4"
-              placeholder="Write an update for all users"
+              placeholder="Write your announcement"
             ></textarea>
           </label>
 
@@ -145,7 +159,11 @@
             </select>
           </label>
 
-          <button id="vnAdminSend" type="button" class="primary">
+          <button
+            id="vnAdminSend"
+            type="button"
+            class="primary"
+          >
             Send to all users
           </button>
 
@@ -196,7 +214,9 @@
     if (title) title.textContent = "Admin Dashboard";
   }
 
-  /* USER NOTIFICATION BELL */
+  /* --------------------------------------------------
+     HOMEPAGE NOTIFICATION BELL
+  -------------------------------------------------- */
 
   function ensureUI() {
     if (!$("#vestoraNotificationBell")) {
@@ -237,9 +257,11 @@
             <h3>Notifications</h3>
           </div>
 
-          <button type="button" class="vn-close" aria-label="Close">
-            ×
-          </button>
+          <button
+            type="button"
+            class="vn-close"
+            aria-label="Close"
+          >×</button>
         </div>
 
         <div class="vn-tools">
@@ -257,14 +279,14 @@
       $(".vn-close", panel).addEventListener("click", closePanel);
       $("#vnReadAll", panel).addEventListener("click", markAllRead);
 
-      document.addEventListener("keydown", e => {
-        if (e.key === "Escape") closePanel();
+      document.addEventListener("keydown", event => {
+        if (event.key === "Escape") closePanel();
       });
 
-      document.addEventListener("click", e => {
+      document.addEventListener("click", event => {
         if (!state.open) return;
 
-        if (!e.target.closest(
+        if (!event.target.closest(
           "#vestoraNotificationPanel,#vestoraNotificationBell"
         )) {
           closePanel();
@@ -300,14 +322,16 @@
     if (bell) bell.classList.remove("is-open");
   }
 
-  /* DISPLAY NOTIFICATIONS */
+  /* --------------------------------------------------
+     DISPLAY NOTIFICATIONS
+  -------------------------------------------------- */
 
   function paint() {
     if (!ensureUI()) return;
 
     ensureAdminUI();
 
-    const unread = state.rows.filter(n => !n.is_read).length;
+    const unread = state.rows.filter(row => !row.is_read).length;
     const count = $("#vnUnread");
 
     count.textContent = unread > 99 ? "99+" : String(unread);
@@ -332,80 +356,99 @@
       return;
     }
 
-    list.innerHTML = state.rows.map(n => `
-      <article class="vn-item ${n.is_read ? "" : "is-unread"}">
+    list.innerHTML = state.rows.map(row => `
+      <article class="vn-item ${row.is_read ? "" : "is-unread"}">
         <span class="vn-dot"></span>
 
         <div class="vn-item-copy">
           <div class="vn-item-top">
-            <strong>${esc(n.title)}</strong>
-            <time>${esc(timeAgo(n.created_at))}</time>
+            <strong>${esc(row.title)}</strong>
+            <time>${esc(timeAgo(row.created_at))}</time>
           </div>
 
-          <p>${esc(n.message)}</p>
+          <p>${esc(row.message)}</p>
 
-          <small>${esc(String(n.type).replace(/_/g, " "))}</small>
+          <small>${esc(String(row.type).replace(/_/g, " "))}</small>
         </div>
 
-        ${n.is_read ? "" : `
+        ${row.is_read ? "" : `
           <button
             class="vn-mark"
             type="button"
-            data-mark="${esc(n.id)}"
-          >
-            Mark read
-          </button>
+            data-mark="${esc(row.id)}"
+          >Mark read</button>
         `}
       </article>
     `).join("");
 
-    list.querySelectorAll("[data-mark]").forEach(btn => {
-      btn.addEventListener("click", () => markRead(btn.dataset.mark));
+    list.querySelectorAll("[data-mark]").forEach(button => {
+      button.addEventListener("click", () => {
+        markRead(button.dataset.mark);
+      });
     });
   }
 
   async function loadNotifications() {
     if (!state.user || state.busy) return;
 
+    const userId = state.user.id;
+    const requestId = ++state.requestId;
+
     state.busy = true;
 
-    const { data, error } = await client
-      .from("notifications")
-      .select("id,title,message,type,is_read,created_at")
-      .eq("user_id", state.user.id)
-      .order("created_at", { ascending: false })
-      .limit(60);
+    try {
+      const { data, error } = await client
+        .from("notifications")
+        .select("id,title,message,type,is_read,created_at")
+        .eq("user_id", userId)
+        .order("created_at", { ascending: false })
+        .limit(60);
 
-    state.busy = false;
+      if (requestId !== state.requestId) return;
+      if (state.user?.id !== userId) return;
 
-    if (error) {
-      $("#vnItems").innerHTML = `
-        <div class="vn-error">
-          Unable to load notifications. Please try again later.
-        </div>
-      `;
+      if (error) {
+        console.error("[VESTORA Notifications]", error.message);
 
-      console.error("[VESTORA Notifications]", error.message);
-      return;
+        $("#vnItems").innerHTML = `
+          <div class="vn-error">
+            Unable to load notifications. Please try again later.
+          </div>
+        `;
+        return;
+      }
+
+      state.rows = data || [];
+      paint();
+
+    } catch (error) {
+      console.error("[VESTORA Notifications]", error);
+    } finally {
+      if (requestId === state.requestId) {
+        state.busy = false;
+      }
     }
-
-    state.rows = data || [];
-    paint();
   }
 
   async function markRead(id) {
+    if (!state.user) return;
+
+    const userId = state.user.id;
+
     const { error } = await client
       .from("notifications")
       .update({ is_read: true })
       .eq("id", id)
-      .eq("user_id", state.user.id);
+      .eq("user_id", userId);
 
     if (error) {
-      console.error(error.message);
+      console.error("[VESTORA Notifications]", error.message);
       return;
     }
 
-    const row = state.rows.find(n => n.id === id);
+    if (state.user?.id !== userId) return;
+
+    const row = state.rows.find(item => item.id === id);
 
     if (row) row.is_read = true;
 
@@ -415,110 +458,141 @@
   async function markAllRead() {
     if (!state.user) return;
 
+    const userId = state.user.id;
+
     const { error } = await client
       .from("notifications")
       .update({ is_read: true })
-      .eq("user_id", state.user.id)
+      .eq("user_id", userId)
       .eq("is_read", false);
 
     if (error) {
-      console.error(error.message);
+      console.error("[VESTORA Notifications]", error.message);
       return;
     }
 
-    state.rows.forEach(n => n.is_read = true);
+    if (state.user?.id !== userId) return;
+
+    state.rows.forEach(row => {
+      row.is_read = true;
+    });
+
     paint();
   }
 
-  /* SEND ANNOUNCEMENT — ADMIN ONLY */
+  /* --------------------------------------------------
+     SEND ANNOUNCEMENT
+  -------------------------------------------------- */
 
   async function sendAnnouncement() {
-    if (state.role !== "admin") return;
+    if (state.role !== "admin" || !state.user) return;
 
-    const title = $("#vnAdminTitle").value.trim();
-    const message = $("#vnAdminMessage").value.trim();
-    const type = $("#vnAdminType").value;
+    const title = $("#vnAdminTitle")?.value.trim();
+    const message = $("#vnAdminMessage")?.value.trim();
+    const type = $("#vnAdminType")?.value;
 
     const status = $("#vnAdminStatus");
-    const btn = $("#vnAdminSend");
+    const button = $("#vnAdminSend");
 
     if (!title || !message) {
       status.textContent = "Enter both a title and a message.";
       return;
     }
 
-    btn.disabled = true;
+    button.disabled = true;
     status.textContent = "Sending…";
 
-    const { data, error } = await client.rpc(
-      "vestora_send_announcement",
-      {
-        p_title: title,
-        p_message: message,
-        p_type: type
+    try {
+      const { data, error } = await client.rpc(
+        "vestora_send_announcement",
+        {
+          p_title: title,
+          p_message: message,
+          p_type: type
+        }
+      );
+
+      if (error) {
+        status.textContent = error.message;
+        return;
       }
-    );
 
-    btn.disabled = false;
+      $("#vnAdminTitle").value = "";
+      $("#vnAdminMessage").value = "";
 
-    if (error) {
-      status.textContent = error.message;
+      status.textContent =
+        `Announcement sent successfully to ${data} users.`;
+
+    } catch (error) {
+      status.textContent = "Unable to send announcement.";
+      console.error("[VESTORA Notifications]", error);
+    } finally {
+      button.disabled = false;
+    }
+  }
+
+  /* --------------------------------------------------
+     AUTHENTICATION
+     Keep Supabase auth callback synchronous.
+  -------------------------------------------------- */
+
+  async function refreshUserContext(session) {
+    const userId = session?.user?.id || null;
+
+    state.user = session?.user || null;
+    state.role = "customer";
+    state.rows = [];
+    state.busy = false;
+    state.requestId++;
+
+    if (!userId) {
+      paint();
+      closePanel();
+      $("#vnAdminView")?.classList.add("hide");
       return;
     }
 
-    $("#vnAdminTitle").value = "";
-    $("#vnAdminMessage").value = "";
+    try {
+      const { data: roleRow, error } = await client
+        .from("user_roles")
+        .select("role")
+        .eq("user_id", userId)
+        .maybeSingle();
 
-    status.textContent =
-      `Sent to ${data} user${data === 1 ? "" : "s"}.`;
+      if (state.user?.id !== userId) return;
 
-    await loadNotifications();
+      if (error) {
+        console.error("[VESTORA Notifications] Role lookup:", error.message);
+      }
+
+      state.role = roleRow?.role || "customer";
+
+      paint();
+      await loadNotifications();
+
+    } catch (error) {
+      console.error("[VESTORA Notifications] Session setup:", error);
+    }
   }
-
-  /* AUTHENTICATION */
 
   function start() {
     if (!ensureUI()) return;
 
-    client.auth.getSession().then(async ({ data: { session } }) => {
-      state.user = session?.user || null;
-
-      if (state.user) {
-        const { data: roleRow } = await client
-          .from("user_roles")
-          .select("role")
-          .eq("user_id", state.user.id)
-          .maybeSingle();
-
-        state.role = roleRow?.role || "customer";
-
-        paint();
-        await loadNotifications();
+    // Initial session check runs outside the auth callback.
+    client.auth.getSession().then(({ data, error }) => {
+      if (error) {
+        console.error("[VESTORA Notifications] Session:", error.message);
+        return;
       }
+
+      refreshUserContext(data?.session || null);
     });
 
-    client.auth.onAuthStateChange(async (_event, sessionNow) => {
-      state.user = sessionNow?.user || null;
-      state.role = "customer";
-      state.rows = [];
-
-      if (state.user) {
-        const { data: roleRow } = await client
-          .from("user_roles")
-          .select("role")
-          .eq("user_id", state.user.id)
-          .maybeSingle();
-
-        state.role = roleRow?.role || "customer";
-
-        paint();
-        loadNotifications();
-      } else {
-        paint();
-        closePanel();
-
-        $("#vnAdminView")?.classList.add("hide");
-      }
+    // Do not await or query Supabase inside this callback.
+    client.auth.onAuthStateChange((_event, session) => {
+      window.setTimeout(() => {
+        refreshUserContext(session || null);
+      }, 0);
     });
   }
 
