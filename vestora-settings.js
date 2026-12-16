@@ -1,4 +1,4 @@
-(()=>{
+(()=> {
   "use strict";
 
   const cfg=window.VESTORA_CONFIG;
@@ -17,16 +17,13 @@
 
   function toast(message){
     let t=$("toast");
-
     if(!t){
       t=document.createElement("div");
       t.id="toast";
       document.body.appendChild(t);
     }
-
     t.textContent=message;
     t.classList.add("show");
-
     setTimeout(()=>t.classList.remove("show"),3800);
   }
 
@@ -118,7 +115,6 @@
               <b>Theme</b>
               <small>Switch between dark and light mode</small>
             </div>
-
             <button id="luxThemeToggle" class="lux-action">
               Switch to light mode
             </button>
@@ -143,7 +139,6 @@
             <button id="luxAddPasskey" class="lux-action primary">
               Set up a passkey
             </button>
-
             <button id="luxRemovePasskey" class="lux-action danger">
               Remove a passkey
             </button>
@@ -160,34 +155,20 @@
           <form id="luxPasswordForm" class="lux-form">
             <label>
               Current password
-              <input
-                id="luxCurrentPassword"
-                type="password"
-                autocomplete="current-password"
-                required
-              >
+              <input id="luxCurrentPassword" type="password"
+                autocomplete="current-password" required>
             </label>
 
             <label>
               New password
-              <input
-                id="luxNewPassword"
-                type="password"
-                autocomplete="new-password"
-                minlength="8"
-                required
-              >
+              <input id="luxNewPassword" type="password"
+                autocomplete="new-password" minlength="8" required>
             </label>
 
             <label>
               Confirm new password
-              <input
-                id="luxConfirmPassword"
-                type="password"
-                autocomplete="new-password"
-                minlength="8"
-                required
-              >
+              <input id="luxConfirmPassword" type="password"
+                autocomplete="new-password" minlength="8" required>
             </label>
 
             <button class="lux-action primary" type="submit">
@@ -216,14 +197,9 @@
 
             <label>
               Your message
-              <textarea
-                id="luxFeedbackMessage"
-                minlength="8"
-                maxlength="5000"
-                rows="4"
-                required
-                placeholder="Tell us how we can help…"
-              ></textarea>
+              <textarea id="luxFeedbackMessage"
+                minlength="8" maxlength="5000" rows="4"
+                required placeholder="Tell us how we can help…"></textarea>
             </label>
 
             <button class="lux-action primary" type="submit">
@@ -258,17 +234,366 @@
   }
 
   function showSettings(){
+    showPage("settings","Settings");
+    refreshPasskeys();
+  }
+
+  // =====================================================
+  // PROFILE PAGE
+  // =====================================================
+
+  function addProfilePage(){
+    const content=document.querySelector(".content");
+    const avatar=$("avatar");
+
+    if(!content||!avatar||$("profile"))return;
+
+    const page=document.createElement("section");
+    page.id="profile";
+    page.className="page hide";
+
+    page.innerHTML=`
+      <div class="lux-profile-page">
+        <div class="lux-profile-top">
+          <button type="button" id="luxProfileBack" class="lux-action">
+            ← Back to overview
+          </button>
+          <small>YOUR VESTORA ACCOUNT</small>
+        </div>
+
+        <div class="lux-profile-hero">
+          <div class="lux-profile-large-avatar" id="luxProfileLargeAvatar">V</div>
+          <div class="lux-profile-hero-text">
+            <span class="lux-profile-eyebrow">PERSONAL PROFILE</span>
+            <h1 id="luxProfileName">Your profile</h1>
+            <p id="luxProfileEmail">Loading account email…</p>
+            <span class="lux-profile-role" id="luxProfileRole">CUSTOMER</span>
+          </div>
+        </div>
+
+        <div class="lux-profile-details">
+          <article class="lux-profile-detail-card">
+            <small>FULL NAME</small>
+            <strong id="luxProfileFullName">—</strong>
+          </article>
+
+          <article class="lux-profile-detail-card">
+            <small>EMAIL ADDRESS</small>
+            <strong id="luxProfileEmailDetail">—</strong>
+          </article>
+
+          <article class="lux-profile-detail-card">
+            <small>ACCOUNT TYPE</small>
+            <strong id="luxProfileAccountType">Customer</strong>
+          </article>
+
+          <article class="lux-profile-detail-card">
+            <small>MEMBER SINCE</small>
+            <strong id="luxProfileJoined">—</strong>
+          </article>
+        </div>
+
+        <div class="lux-profile-footer">
+          <div>
+            <h3>Make your next move matter.</h3>
+            <p>Keep your account details and security settings up to date.</p>
+          </div>
+          <button type="button" id="luxProfileSettings" class="lux-action primary">
+            Manage settings →
+          </button>
+        </div>
+      </div>
+    `;
+
+    content.appendChild(page);
+
+    avatar.setAttribute("role","button");
+    avatar.setAttribute("tabindex","0");
+    avatar.setAttribute("aria-label","Open your VESTORA profile");
+    avatar.setAttribute("title","View profile");
+
+    avatar.style.cursor="pointer";
+
+    avatar.addEventListener("click",showProfile);
+
+    avatar.addEventListener("keydown",event=>{
+      if(event.key==="Enter"||event.key===" "){
+        event.preventDefault();
+        showProfile();
+      }
+    });
+
+    $("luxProfileBack").addEventListener("click",()=>{
+      if(typeof window.go==="function"){
+        window.go("overview");
+      }else{
+        showPage("overview","Overview");
+      }
+    });
+
+    $("luxProfileSettings").addEventListener("click",showSettings);
+
+    addProfilePageStyles();
+  }
+
+  function showPage(page,title){
     document.querySelectorAll(".page").forEach(el=>{
-      el.classList.toggle("hide",el.id!=="settings");
+      el.classList.toggle("hide",el.id!==page);
     });
 
     document.querySelectorAll("[data-page]").forEach(el=>{
-      el.classList.toggle("active",el.dataset.page==="settings");
+      el.classList.toggle("active",el.dataset.page===page);
     });
 
-    if($("title"))$("title").textContent="Settings";
+    const heading=$("title");
+    if(heading)heading.textContent=title;
+  }
 
-    refreshPasskeys();
+  async function showProfile(){
+    if(!currentUser){
+      return toast("Please sign in first.");
+    }
+
+    showPage("profile","My Profile");
+
+    const fallbackName=
+      currentUser.user_metadata?.full_name||
+      currentUser.user_metadata?.name||
+      (currentUser.email||"VESTORA user").split("@")[0];
+
+    let fullName=fallbackName;
+    let accountRole="customer";
+
+    try{
+      const [{data:profile},{data:roleData}]=await Promise.all([
+        sb.from("profiles")
+          .select("full_name")
+          .eq("id",currentUser.id)
+          .maybeSingle(),
+
+        sb.from("user_roles")
+          .select("role")
+          .eq("user_id",currentUser.id)
+          .maybeSingle()
+      ]);
+
+      if(profile?.full_name)fullName=profile.full_name;
+      if(roleData?.role)accountRole=roleData.role;
+
+    }catch(error){
+      console.warn("Profile details could not be loaded:",error);
+    }
+
+    const email=currentUser.email||"Email unavailable";
+    const roleLabel=accountRole==="admin"?"Administrator":"Customer";
+
+    $("luxProfileName").textContent=fullName;
+    $("luxProfileFullName").textContent=fullName;
+    $("luxProfileEmail").textContent=email;
+    $("luxProfileEmailDetail").textContent=email;
+    $("luxProfileAccountType").textContent=roleLabel;
+    $("luxProfileRole").textContent=roleLabel.toUpperCase();
+
+    const joined=currentUser.created_at
+      ?new Date(currentUser.created_at).toLocaleDateString(undefined,{
+        day:"numeric",
+        month:"long",
+        year:"numeric"
+      })
+      :"Unavailable";
+
+    $("luxProfileJoined").textContent=joined;
+
+    paintAvatar($("luxProfileLargeAvatar"),profilePhotoUrl());
+  }
+
+  function addProfilePageStyles(){
+    if($("luxProfilePageStyles"))return;
+
+    const style=document.createElement("style");
+    style.id="luxProfilePageStyles";
+
+    style.textContent=`
+      #avatar{
+        cursor:pointer;
+        overflow:hidden;
+        transition:transform .2s ease,box-shadow .2s ease;
+      }
+
+      #avatar:hover{
+        transform:scale(1.06);
+        box-shadow:0 0 0 3px rgba(214,177,92,.25);
+      }
+
+      #avatar img{
+        width:100%;
+        height:100%;
+        object-fit:cover;
+        border-radius:inherit;
+        display:block;
+      }
+
+      .lux-profile-page{
+        width:100%;
+        max-width:1050px;
+        margin:0 auto;
+        padding:12px 0 35px;
+      }
+
+      .lux-profile-top{
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        gap:14px;
+        flex-wrap:wrap;
+        margin-bottom:28px;
+      }
+
+      .lux-profile-top>small,
+      .lux-profile-eyebrow{
+        color:#d6b15c;
+        font-size:10px;
+        font-weight:800;
+        letter-spacing:2px;
+      }
+
+      .lux-profile-hero{
+        display:flex;
+        align-items:center;
+        gap:25px;
+        padding:30px;
+        border:1px solid rgba(214,177,92,.22);
+        border-radius:20px;
+        background:linear-gradient(130deg,#151b2a,#0b101b);
+        margin-bottom:20px;
+      }
+
+      .lux-profile-large-avatar{
+        width:112px;
+        height:112px;
+        min-width:112px;
+        border-radius:50%;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        overflow:hidden;
+        background:linear-gradient(145deg,#f0d58d,#80602a);
+        color:#080b13;
+        font-size:42px;
+        font-weight:900;
+        border:3px solid rgba(214,177,92,.75);
+        box-shadow:0 0 35px rgba(214,177,92,.12);
+      }
+
+      .lux-profile-large-avatar img{
+        width:100%;
+        height:100%;
+        object-fit:cover;
+      }
+
+      .lux-profile-hero-text h1{
+        margin:7px 0;
+        font-size:clamp(24px,4vw,36px);
+        color:#fff;
+        overflow-wrap:anywhere;
+      }
+
+      .lux-profile-hero-text p{
+        margin:0 0 13px;
+        color:#aeb7ca;
+        overflow-wrap:anywhere;
+      }
+
+      .lux-profile-role{
+        display:inline-block;
+        padding:7px 12px;
+        border:1px solid rgba(214,177,92,.4);
+        border-radius:30px;
+        color:#e6c878;
+        font-size:10px;
+        font-weight:800;
+        letter-spacing:1px;
+      }
+
+      .lux-profile-details{
+        display:grid;
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:14px;
+      }
+
+      .lux-profile-detail-card{
+        min-width:0;
+        padding:21px;
+        border:1px solid rgba(255,255,255,.08);
+        border-radius:15px;
+        background:rgba(17,24,39,.72);
+      }
+
+      .lux-profile-detail-card small{
+        display:block;
+        margin-bottom:10px;
+        color:#8792a8;
+        font-size:10px;
+        font-weight:800;
+        letter-spacing:1.5px;
+      }
+
+      .lux-profile-detail-card strong{
+        display:block;
+        color:#f3f5fa;
+        font-size:15px;
+        overflow-wrap:anywhere;
+      }
+
+      .lux-profile-footer{
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        gap:18px;
+        flex-wrap:wrap;
+        margin-top:18px;
+        padding:23px;
+        border:1px solid rgba(214,177,92,.18);
+        border-radius:16px;
+        background:rgba(214,177,92,.045);
+      }
+
+      .lux-profile-footer h3{
+        margin:0 0 6px;
+        color:#e7c878;
+      }
+
+      .lux-profile-footer p{
+        margin:0;
+        color:#9ba6ba;
+        font-size:13px;
+      }
+
+      @media(max-width:600px){
+        .lux-profile-hero{
+          padding:21px;
+          align-items:flex-start;
+          gap:16px;
+        }
+
+        .lux-profile-large-avatar{
+          width:78px;
+          height:78px;
+          min-width:78px;
+          font-size:30px;
+        }
+
+        .lux-profile-details{
+          grid-template-columns:1fr;
+        }
+
+        .lux-profile-footer{
+          align-items:flex-start;
+        }
+      }
+    `;
+
+    document.head.appendChild(style);
   }
 
   // =====================================================
@@ -325,10 +650,6 @@
         cursor:pointer;
       }
 
-      #avatar{
-        overflow:hidden;
-      }
-
       #avatar img{
         width:100%;
         height:100%;
@@ -376,20 +697,17 @@
 
   function renderProfilePhoto(){
     const url=profilePhotoUrl();
-
     const preview=$("luxProfilePreview");
 
-    if(preview){
-      paintAvatar(preview,url);
-    }
+    if(preview)paintAvatar(preview,url);
 
     paintAvatar($("avatar"),url);
 
     const remove=$("luxRemoveProfilePhoto");
+    if(remove)remove.disabled=!url;
 
-    if(remove){
-      remove.disabled=!url;
-    }
+    const large=$("luxProfileLargeAvatar");
+    if(large)paintAvatar(large,url);
   }
 
   async function uploadProfilePhoto(event){
@@ -403,11 +721,7 @@
       return toast("Please sign in first.");
     }
 
-    const allowed=[
-      "image/jpeg",
-      "image/png",
-      "image/webp"
-    ];
+    const allowed=["image/jpeg","image/png","image/webp"];
 
     if(!allowed.includes(file.type)){
       input.value="";
@@ -469,9 +783,7 @@
       renderProfilePhoto();
 
       if(oldPath&&oldPath!==path){
-        await sb.storage
-          .from("profile-avatars")
-          .remove([oldPath]);
+        await sb.storage.from("profile-avatars").remove([oldPath]);
       }
 
       toast("Profile picture updated successfully.");
@@ -496,9 +808,7 @@
       return toast("You have no profile picture to remove.");
     }
 
-    if(!confirm("Remove your profile picture?")){
-      return;
-    }
+    if(!confirm("Remove your profile picture?"))return;
 
     const removeButton=$("luxRemoveProfilePhoto");
     removeButton.disabled=true;
@@ -530,10 +840,7 @@
           .remove([oldPath]);
 
         if(removeError){
-          console.warn(
-            "Old profile image could not be deleted:",
-            removeError.message
-          );
+          console.warn("Old profile image could not be deleted:",removeError.message);
         }
       }
 
@@ -577,7 +884,6 @@
 
   async function refreshPasskeys(){
     const status=$("luxPasskeyStatus");
-
     if(!status)return;
 
     if(!currentUser){
@@ -587,12 +893,9 @@
 
     try{
       const {data,error}=await sb.auth.passkey.list();
-
       if(error)throw error;
 
-      const keys=Array.isArray(data)
-        ?data
-        :(data?.passkeys||[]);
+      const keys=Array.isArray(data)?data:(data?.passkeys||[]);
 
       status.textContent=keys.length
         ?`${keys.length} passkey${keys.length===1?"":"s"} registered on this account.`
@@ -607,9 +910,7 @@
   async function addPasskey(){
     if(passkeyBusy)return;
 
-    if(!currentUser){
-      return toast("Please sign in first.");
-    }
+    if(!currentUser)return toast("Please sign in first.");
 
     if(!window.isSecureContext||!window.PublicKeyCredential){
       return toast("Passkeys are not supported in this browser.");
@@ -620,7 +921,6 @@
 
     try{
       const {error}=await sb.auth.registerPasskey();
-
       if(error)throw error;
 
       toast("Passkey registered successfully.");
@@ -636,18 +936,13 @@
   }
 
   async function removePasskey(){
-    if(!currentUser){
-      return toast("Please sign in first.");
-    }
+    if(!currentUser)return toast("Please sign in first.");
 
     try{
       const {data,error}=await sb.auth.passkey.list();
-
       if(error)throw error;
 
-      const keys=Array.isArray(data)
-        ?data
-        :(data?.passkeys||[]);
+      const keys=Array.isArray(data)?data:(data?.passkeys||[]);
 
       if(!keys.length){
         return toast("There are no registered passkeys to remove.");
@@ -676,13 +971,9 @@
         selected=keys[number-1];
       }
 
-      if(!selected.id){
-        return toast("Could not identify that passkey.");
-      }
+      if(!selected.id)return toast("Could not identify that passkey.");
 
-      if(!confirm("Remove this passkey from your VESTORA account?")){
-        return;
-      }
+      if(!confirm("Remove this passkey from your VESTORA account?"))return;
 
       const result=await sb.auth.passkey.delete({
         passkeyId:selected.id
@@ -738,10 +1029,7 @@
         throw new Error("Your current password is incorrect.");
       }
 
-      const {error}=await sb.auth.updateUser({
-        password:next
-      });
-
+      const {error}=await sb.auth.updateUser({password:next});
       if(error)throw error;
 
       $("luxPasswordForm").reset();
@@ -762,9 +1050,7 @@
   async function sendFeedback(event){
     event.preventDefault();
 
-    if(!currentUser){
-      return toast("Please sign in first.");
-    }
+    if(!currentUser)return toast("Please sign in first.");
 
     const message=$("luxFeedbackMessage").value.trim();
 
@@ -835,7 +1121,6 @@
 
   function observeApp(){
     const app=$("app");
-
     if(!app)return;
 
     let wasHidden=app.classList.contains("hide");
@@ -843,15 +1128,12 @@
     new MutationObserver(()=>{
       const hidden=app.classList.contains("hide");
 
-      if(wasHidden&&!hidden){
-        showWelcome();
-      }
+      if(wasHidden&&!hidden)showWelcome();
 
       wasHidden=hidden;
 
-      if(!hidden){
-        removeOldPasskeyNotice();
-      }
+      if(!hidden)removeOldPasskeyNotice();
+
     }).observe(app,{
       attributes:true,
       attributeFilter:["class"]
@@ -863,6 +1145,7 @@
   // =====================================================
 
   addSettingsPage();
+  addProfilePage();
   observeApp();
 
   sb.auth.getSession().then(({data})=>{
@@ -884,7 +1167,8 @@
       setTimeout(()=>{
         removeOldPasskeyNotice();
         refreshPasskeys();
-      },350);
+        renderProfilePhoto();
+      },500);
     }
   });
 
