@@ -66,43 +66,6 @@
 
       <div class="lux-settings-grid">
 
-        <article class="lux-setting-card lux-profile-card">
-          <div class="lux-card-icon">◎</div>
-          <div>
-            <h3>Profile picture</h3>
-            <p>Upload a photo to personalise your VESTORA account. It stays on your account when you sign out.</p>
-          </div>
-
-          <div class="lux-profile-preview-wrap">
-            <div id="luxProfilePreview" class="lux-profile-preview">V</div>
-
-            <div class="lux-profile-actions">
-              <label class="lux-action primary lux-upload-label" for="luxProfileFile">
-                Choose photo
-              </label>
-
-              <input
-                id="luxProfileFile"
-                type="file"
-                accept="image/png,image/jpeg,image/webp"
-                hidden
-              >
-
-              <button
-                id="luxRemoveProfilePhoto"
-                class="lux-action danger"
-                type="button"
-              >
-                Remove photo
-              </button>
-            </div>
-          </div>
-
-          <small class="lux-note">
-            JPG, PNG or WebP. Maximum file size: 5MB.
-          </small>
-        </article>
-
         <article class="lux-setting-card">
           <div class="lux-card-icon">◐</div>
           <div>
@@ -219,8 +182,6 @@
 
     button.addEventListener("click",showSettings);
     $("luxThemeToggle").addEventListener("click",toggleTheme);
-    $("luxProfileFile").addEventListener("change",uploadProfilePhoto);
-    $("luxRemoveProfilePhoto").addEventListener("click",removeProfilePhoto);
 
     addProfileStyles();
     renderProfilePhoto();
@@ -271,6 +232,26 @@
           </div>
         </div>
 
+        <div class="lux-profile-photo-tools">
+          <label class="lux-action primary lux-upload-label" for="luxProfileFile">
+            Choose photo
+          </label>
+          <input
+            id="luxProfileFile"
+            type="file"
+            accept="image/png,image/jpeg,image/webp"
+            hidden
+          >
+          <button
+            id="luxRemoveProfilePhoto"
+            class="lux-action danger"
+            type="button"
+          >
+            Remove photo
+          </button>
+          <small>JPG, PNG or WebP · Maximum file size: 5MB</small>
+        </div>
+
         <div class="lux-profile-details">
           <article class="lux-profile-detail-card">
             <small>FULL NAME</small>
@@ -311,7 +292,6 @@
     avatar.setAttribute("tabindex","0");
     avatar.setAttribute("aria-label","Open your VESTORA profile");
     avatar.setAttribute("title","View profile");
-
     avatar.style.cursor="pointer";
 
     avatar.addEventListener("click",showProfile);
@@ -332,8 +312,59 @@
     });
 
     $("luxProfileSettings").addEventListener("click",showSettings);
+    $("luxProfileFile").addEventListener("change",uploadProfilePhoto);
+    $("luxRemoveProfilePhoto").addEventListener("click",removeProfilePhoto);
 
     addProfilePageStyles();
+    setupProfileScrollMotion();
+  }
+
+  // =====================================================
+  // SHRINK AND EXPAND PROFILE PICTURE ON SCROLL
+  // =====================================================
+
+  function setupProfileScrollMotion(){
+    const header=document.querySelector(".work>header")||
+      document.querySelector("header");
+
+    if(!header||header.dataset.profileMotionReady)return;
+
+    header.dataset.profileMotionReady="true";
+
+    let lastY=window.scrollY||
+      document.documentElement.scrollTop||0;
+
+    let framePending=false;
+
+    const update=()=>{
+      const currentY=window.scrollY||
+        document.documentElement.scrollTop||0;
+
+      if(currentY>lastY+3){
+        header.classList.add("profile-scrolling-down");
+        header.classList.remove("profile-scrolling-up");
+      }else if(currentY<lastY-3){
+        header.classList.remove("profile-scrolling-down");
+        header.classList.add("profile-scrolling-up");
+      }
+
+      if(currentY<12){
+        header.classList.remove(
+          "profile-scrolling-down",
+          "profile-scrolling-up"
+        );
+      }
+
+      lastY=currentY;
+      framePending=false;
+    };
+
+    window.addEventListener("scroll",()=>{
+      if(!framePending){
+        framePending=true;
+        requestAnimationFrame(update);
+      }
+    },{passive:true});
   }
 
   function showPage(page,title){
@@ -405,6 +436,9 @@
     $("luxProfileJoined").textContent=joined;
 
     paintAvatar($("luxProfileLargeAvatar"),profilePhotoUrl());
+
+    const remove=$("luxRemoveProfilePhoto");
+    if(remove)remove.disabled=!profilePhotoUrl();
   }
 
   function addProfilePageStyles(){
@@ -414,15 +448,38 @@
     style.id="luxProfilePageStyles";
 
     style.textContent=`
-      #avatar{
-        cursor:pointer;
-        overflow:hidden;
-        transition:transform .2s ease,box-shadow .2s ease;
+      header{
+        position:sticky;
+        top:0;
+        z-index:900;
+        transition:box-shadow .25s ease;
       }
 
-      #avatar:hover{
+      #avatar{
+        width:66px!important;
+        height:66px!important;
+        min-width:66px;
+        border:3px solid #d6b15c!important;
+        box-shadow:0 0 0 4px rgba(214,177,92,.14),
+          0 7px 22px rgba(0,0,0,.3);
+        cursor:pointer;
+        overflow:hidden;
+        transition:width .28s ease,height .28s ease,
+          min-width .28s ease,border-width .28s ease,
+          box-shadow .28s ease,transform .28s ease;
+      }
+
+      header.profile-scrolling-down #avatar{
+        width:43px!important;
+        height:43px!important;
+        min-width:43px;
+        border-width:2px!important;
+        box-shadow:0 0 0 2px rgba(214,177,92,.12),
+          0 3px 12px rgba(0,0,0,.22);
+      }
+
+      header.profile-scrolling-up #avatar{
         transform:scale(1.06);
-        box-shadow:0 0 0 3px rgba(214,177,92,.25);
       }
 
       #avatar img{
@@ -431,6 +488,39 @@
         object-fit:cover;
         border-radius:inherit;
         display:block;
+      }
+
+      #avatar:hover{
+        box-shadow:0 0 0 3px rgba(214,177,92,.25);
+      }
+
+      .lux-profile-photo-tools{
+        display:flex;
+        align-items:center;
+        gap:12px;
+        flex-wrap:wrap;
+        margin:18px 0 22px;
+        padding:16px 18px;
+        border:1px solid rgba(214,177,92,.2);
+        border-radius:15px;
+        background:rgba(17,24,39,.55);
+      }
+
+      .lux-profile-photo-tools small{
+        width:100%;
+        color:#9ba6ba;
+        font-size:11px;
+      }
+
+      .lux-profile-photo-tools .lux-upload-label{
+        margin:0;
+      }
+
+      .lux-upload-label{
+        display:inline-flex;
+        align-items:center;
+        justify-content:center;
+        cursor:pointer;
       }
 
       .lux-profile-page{
@@ -570,6 +660,23 @@
       }
 
       @media(max-width:600px){
+        #avatar{
+          width:56px!important;
+          height:56px!important;
+          min-width:56px;
+        }
+
+        header.profile-scrolling-down #avatar{
+          width:40px!important;
+          height:40px!important;
+          min-width:40px;
+        }
+
+        .lux-profile-photo-tools{
+          gap:9px;
+          padding:13px;
+        }
+
         .lux-profile-hero{
           padding:21px;
           align-items:flex-start;
@@ -697,9 +804,6 @@
 
   function renderProfilePhoto(){
     const url=profilePhotoUrl();
-    const preview=$("luxProfilePreview");
-
-    if(preview)paintAvatar(preview,url);
 
     paintAvatar($("avatar"),url);
 
