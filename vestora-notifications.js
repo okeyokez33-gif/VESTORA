@@ -10,11 +10,11 @@
     return;
   }
 
-  // Shares the same persisted Supabase auth session as the main app.
-  const client = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY, {
-    auth: { persistSession: true, autoRefreshToken: false, detectSessionInUrl: false }
-  });
-
+ // Reuse the main app client to avoid duplicate authentication sessions.
+  const client = window.VESTORA_SUPABASE || window.supabase.createClient(
+    cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY,
+    { auth: { persistSession: true, autoRefreshToken: false, detectSessionInUrl: false } }
+  );
   const state = { user: null, role: "customer", rows: [], open: false, busy: false };
   const $ = (s, root = document) => root.querySelector(s);
   const esc = (v) => String(v ?? "").replace(/[&<>"']/g, c => ({
