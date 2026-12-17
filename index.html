@@ -16,14 +16,14 @@
 <link rel="stylesheet" href="markets.css">
 <link rel="stylesheet" href="vestora-luxury.css">
 <link rel="stylesheet" href="vestora-premium-refinement.css">
-  <link rel="stylesheet" href="vestora-homepage-upgrade.css">
-  <link rel="stylesheet" href="vestora-command-centre.css">
-  <link rel="stylesheet" href="vestora-animations.css">
-  <link rel="stylesheet" href="vestora-layout-compact.css">
-  <link rel="stylesheet" href="vestora-notifications.css">
-  <script src="vestora-mobile-nav.js"></script>
-  <script src="vestora-balance-counter.js"></script>
-<!-- PROFESSIONAL LUCIDE ICONS -->
+<link rel="stylesheet" href="vestora-homepage-upgrade.css">
+<link rel="stylesheet" href="vestora-command-centre.css">
+<link rel="stylesheet" href="vestora-animations.css">
+<link rel="stylesheet" href="vestora-layout-compact.css">
+<link rel="stylesheet" href="vestora-notifications.css">
+<link rel="stylesheet" href="vestora-mobile-nav.css">
+
+<script src="vestora-balance-counter.js"></script>
 <script src="https://unpkg.com/lucide@latest"></script>
 
 <style>
@@ -79,6 +79,7 @@ nav button,.quick button,.admin-dashboard-card{
 .home-market-price small{display:block;margin-top:4px;font-size:10px;font-weight:700}
 .home-market-price .positive{color:#27c995}
 .home-market-price .negative{color:#f06b78}
+
 @media(max-width:850px){
   .vst-promo{grid-template-columns:125px 1fr;gap:13px;padding:16px}
   .vst-coin-mark{width:85px;height:85px;font-size:42px}
@@ -113,7 +114,7 @@ nav button,.quick button,.admin-dashboard-card{
       <p>A clear view of your financial world, digital assets and account activity.</p>
       <div class="orb"><span>V</span></div>
     </div>
-    <footer>© 2026 VESTORA</footer>
+    <footer>©️ 2026 VESTORA</footer>
   </section>
 
   <section class="authside">
@@ -200,7 +201,6 @@ nav button,.quick button,.admin-dashboard-card{
     </header>
 
     <div class="content">
-      <!-- OVERVIEW -->
       <section id="overview" class="page">
         <div class="welcome">
           <div>
@@ -240,7 +240,6 @@ nav button,.quick button,.admin-dashboard-card{
             <span>Drag to explore chart</span>
           </div>
         </section>
-
         <div class="stats dashboard-stats">
           <article class="featured">
             <small>USD WALLET BALANCE</small>
@@ -305,6 +304,7 @@ nav button,.quick button,.admin-dashboard-card{
           </div>
         </section>
       </section>
+
       <!-- MARKETS -->
       <section id="markets" class="page hide vestora-markets">
         <div class="market-heading">
@@ -482,6 +482,7 @@ nav button,.quick button,.admin-dashboard-card{
           </table>
         </div>
       </section>
+
       <!-- ADMIN -->
       <section id="admin" class="page hide">
         <div id="adminDashboardHome" class="admin-dashboard-home">
@@ -625,19 +626,22 @@ nav button,.quick button,.admin-dashboard-card{
 <script src="config.js"></script>
 <script src="https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
 <script src="markets.js"></script>
-  <script src="vestora-market-compact.js"></script>
+<script src="vestora-market-compact.js"></script>
 <script src="app.js"></script>
 <script src="vestora-settings.js"></script>
 <script src="vestora-support.js"></script>
-  <script src="vestora-command-centre.js"></script>
-  <script src="vestora-notifications.js"></script>
+<script src="vestora-command-centre.js"></script>
+<script src="vestora-notifications.js"></script>
+
 <script>
-  document.addEventListener("DOMContentLoaded", function () {
-    if (window.lucide) {
-      window.lucide.createIcons();
-    }
-  });
+document.addEventListener("DOMContentLoaded", function () {
+  if (window.lucide) {
+    window.lucide.createIcons();
+  }
+});
 </script>
+
+<script src="vestora-mobile-nav.js"></script>
 
 </body>
 </html>
