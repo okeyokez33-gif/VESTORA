@@ -1,0 +1,157 @@
+/* VESTORA — premium mobile floating navigation
+   Load AFTER vestora-v14-refresh.css. Desktop styles are not changed. */
+
+@media (max-width: 600px) {
+  .app {
+    padding-bottom: calc(112px + env(safe-area-inset-bottom)) !important;
+  }
+
+  .app > aside {
+    position: fixed !important;
+    z-index: 1200 !important;
+    top: auto !important;
+    bottom: calc(10px + env(safe-area-inset-bottom)) !important;
+    left: 12px !important;
+    right: 12px !important;
+    width: auto !important;
+    height: 78px !important;
+    min-height: 78px !important;
+    padding: 7px 8px !important;
+    display: flex !important;
+    align-items: center !important;
+    border: 1px solid rgba(9, 65, 47, .13) !important;
+    border-radius: 42px !important;
+    background: rgba(255, 255, 255, .97) !important;
+    box-shadow: 0 12px 34px rgba(13, 39, 29, .14),
+                0 2px 7px rgba(13, 39, 29, .06),
+                inset 0 1px 0 rgba(255,255,255,.95) !important;
+    backdrop-filter: blur(22px) saturate(160%) !important;
+    -webkit-backdrop-filter: blur(22px) saturate(160%) !important;
+  }
+
+  .app > aside .brand,
+  .app > aside .sidehead {
+    display: none !important;
+  }
+
+  .app > aside nav {
+    width: 100% !important;
+    min-width: 0 !important;
+    height: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 2px !important;
+    overflow: visible !important;
+  }
+
+  .app > aside nav button[data-page] {
+    position: relative !important;
+    isolation: isolate;
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    height: 64px !important;
+    min-height: 64px !important;
+    padding: 7px 2px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 4px !important;
+    border: 1px solid transparent !important;
+    border-radius: 32px !important;
+    background: transparent !important;
+    color: #123f30 !important;
+    font-family: inherit !important;
+    font-size: 8px !important;
+    font-weight: 600 !important;
+    line-height: 1.08 !important;
+    text-align: center !important;
+    white-space: normal !important;
+    overflow: visible !important;
+    transition: flex .24s ease, color .2s ease, background .2s ease,
+                transform .2s ease, box-shadow .2s ease !important;
+  }
+
+  .app > aside nav button[data-page] .vestora-mobile-icon {
+    display: block !important;
+    flex: 0 0 auto !important;
+    width: 23px !important;
+    height: 23px !important;
+    color: currentColor !important;
+    stroke: currentColor !important;
+    transition: transform .22s ease, width .22s ease, height .22s ease !important;
+  }
+
+  .app > aside nav button[data-page] .vestora-nav-label {
+    display: block !important;
+    max-width: 100% !important;
+    color: inherit !important;
+    font-size: inherit !important;
+    font-weight: inherit !important;
+    line-height: inherit !important;
+    overflow-wrap: anywhere;
+  }
+
+  .app > aside nav button[data-page="wallet"] .vestora-nav-label,
+  .app > aside nav button[data-page="admin"] .vestora-nav-label {
+    font-size: 7.2px !important;
+  }
+
+  .app > aside nav button[data-page].active {
+    flex-grow: 1.22 !important;
+    color: #064d37 !important;
+    border-color: rgba(8, 83, 58, .12) !important;
+    background: linear-gradient(180deg, #f4fff9 0%, #eaf8f0 100%) !important;
+    box-shadow: 0 4px 12px rgba(9, 76, 53, .10),
+                inset 0 1px 0 rgba(255,255,255,.95) !important;
+    transform: translateY(-1px);
+  }
+
+  .app > aside nav button[data-page].active .vestora-mobile-icon {
+    width: 25px !important;
+    height: 25px !important;
+    stroke-width: 2.15 !important;
+    transform: translateY(-1px);
+  }
+
+  .app > aside nav button[data-page]:active {
+    transform: scale(.96);
+  }
+
+  .app > aside nav button[data-page]:focus-visible {
+    outline: 2px solid #0b6949 !important;
+    outline-offset: 2px !important;
+  }
+}
+
+@media (max-width: 360px) {
+  .app > aside {
+    left: 8px !important;
+    right: 8px !important;
+    padding-left: 5px !important;
+    padding-right: 5px !important;
+  }
+
+  .app > aside nav button[data-page] {
+    gap: 3px !important;
+    font-size: 7.4px !important;
+  }
+
+  .app > aside nav button[data-page="wallet"] .vestora-nav-label,
+  .app > aside nav button[data-page="admin"] .vestora-nav-label {
+    font-size: 6.7px !important;
+  }
+
+  .app > aside nav button[data-page] .vestora-mobile-icon {
+    width: 21px !important;
+    height: 21px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app > aside nav button[data-page],
+  .app > aside nav button[data-page] .vestora-mobile-icon {
+    transition: none !important;
+  }
+}
