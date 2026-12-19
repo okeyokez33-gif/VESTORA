@@ -1,0 +1,11 @@
+ADD TO index.html
+
+1) Inside <head>, alongside the other stylesheet links:
+
+<link rel="stylesheet" href="vestora-kyc.css">
+
+2) At the bottom of index.html, add this script immediately AFTER app.js:
+
+<script src="vestora-kyc.js"></script>
+
+Do not replace your existing index.html. Keep all current scripts and styles.

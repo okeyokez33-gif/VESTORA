@@ -1,37 +1,37 @@
-# VESTORA Luxury Upgrade — Settings + Welcome Animation
+VESTORA KYC ADD-ON
+===================
 
-This is an add-on patch. It does not replace `app.js`, `index.html`, wallet logic, markets logic, or deposit RPCs.
+Included:
+- vestora-kyc.js
+- vestora-kyc.css
+- index-additions.txt
 
-## Files
-- `vestora-settings.js` — adds the Settings page and its handlers.
-- `vestora-luxury.css` — premium styling, theme overrides, and login/welcome animations.
+IMPORTANT
+---------
+This is a manual KYC submission and admin-review interface for your existing Supabase schema.
+It does NOT connect to Veriff or any external identity-verification provider yet.
+An uploaded document is not proof of authenticity; admin approval must follow your real review
+process or a properly integrated regulated verification provider.
 
-## Install from GitHub on iPhone
+The USA is the default country. Country-specific identity-document choices are shown.
+This form deliberately does not collect SSNs or other national tax identifiers. If a provider
+legitimately requires an SSN, the provider must collect it directly in its own secure flow.
 
-1. Upload both files to the root of the `VESTORA` repository.
-2. Open `index.html` and edit the `<head>` section.
-3. Directly under the existing `markets.css` link, add:
-   `<link rel="stylesheet" href="vestora-luxury.css">`
-4. At the bottom of `index.html`, find the existing scripts:
-   `config.js`, Lightweight Charts, `markets.js`, and `app.js`.
-5. Directly after the existing `app.js` script line, add:
-   `<script src="vestora-settings.js"></script>`
-6. Commit the changes and wait for Render to deploy.
+INSTALL
+-------
+1. Upload vestora-kyc.js and vestora-kyc.css to the root of the VESTORA GitHub repository.
+2. In index.html, add the CSS link shown in index-additions.txt inside <head>.
+3. Add the script tag shown in index-additions.txt after app.js and before other optional add-on scripts.
+4. Commit and wait for Render to deploy.
+5. Test using a non-admin account and an admin account.
 
-Keep the existing scripts and their order. Do not delete or replace existing files.
-
-## What this adds
-- Settings navigation and page.
-- Dark/light theme preference saved in this browser.
-- Passkey list, registration and removal controls.
-- Password change with current-password verification.
-- Feedback/report form that inserts into the existing `user_feedback` table.
-- Removes the old passkey setup notice from the Overview page.
-- A short animated VESTORA welcome reveal after login.
-
-## Important notes
-- Passkeys are not the same as a permanent Face ID toggle. The device decides whether authentication uses Face ID, fingerprint, device PIN or another supported method.
-- The feedback table policy currently allows the signed-in user to insert their own feedback. A support/admin inbox or retrieval workflow is not yet configured; the form confirms database storage only.
-- The password change handler re-verifies the current password. Test this carefully with a non-critical account before launch.
-- Theme preference is stored locally in the browser and does not sync across devices.
-- Do not publish this app for customers until authentication, RLS policies, deposit verification, support access and production security have been independently reviewed.
+SECURITY CHECK BEFORE PRODUCTION
+--------------------------------
+- Keep the kyc-documents bucket private.
+- Confirm storage SELECT policies allow only the document owner and verified admins.
+- Confirm kyc_submissions UPDATE policy is admin-only, enforced by the database (not JavaScript).
+- Confirm the profiles verification fields can only be changed by the database trigger/admin.
+- Do not add a client-side-only withdrawal gate. Any withdrawal feature must enforce
+  verification server-side / in a trusted database function or backend.
+- Configure provider verification and webhook signature verification before treating a
+  badge as proof of provider-verified identity.

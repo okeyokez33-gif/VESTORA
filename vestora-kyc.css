@@ -1,0 +1,39 @@
+/* VESTORA KYC — dark luxury / gold */
+#kycPage{color:#f4f5f8}
+.vk-hero{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:25px;margin:4px 0 18px;border:1px solid #d6b15c44;border-radius:18px;background:radial-gradient(ellipse at 8% 45%,#b98a2c20,transparent 48%),linear-gradient(120deg,#171a29,#101827 65%,#1b1930);box-shadow:0 16px 40px #0003}
+.vk-kicker{font-size:9px;letter-spacing:2px;font-weight:700;color:#e3c477}
+.vk-hero h2{margin:8px 0;font:600 clamp(22px,3vw,30px) 'Space Grotesk',sans-serif}
+.vk-hero p,.vk-muted{color:#9ba6ba;font-size:12px;line-height:1.7}
+.vk-shield{width:58px;height:58px;display:grid;place-items:center;border-radius:50%;font-size:26px;color:#21190b;background:linear-gradient(135deg,#fff0b7,#d6b15c 55%,#946a25);box-shadow:0 0 28px #d6b15c44;flex-shrink:0}
+.vk-status,.vk-panel{padding:21px;margin:15px 0;border:1px solid #ffffff16;border-radius:16px;background:linear-gradient(145deg,#121b2a,#0d1420);box-shadow:0 12px 32px #0002}
+.vk-status{display:flex;align-items:center;gap:13px}
+.vk-status b{font-size:14px}.vk-status p{margin:4px 0 0;color:#9ba6ba;font-size:11px;line-height:1.6}
+.vk-status-mark{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:#ffffff12;color:#d6b15c;font-weight:800}
+.vk-status-mark.is-approved{background:linear-gradient(135deg,#fff0b7,#d6b15c);color:#201707}
+.vk-panel h3{margin:0 0 8px;font:600 18px 'Space Grotesk',sans-serif}
+.vk-panel form{display:grid;gap:15px;margin-top:18px}
+.vk-panel label{display:grid;gap:7px;color:#dce1eb;font-size:11px;font-weight:600}
+.vk-panel input,.vk-panel select,.vk-panel textarea{width:100%;min-width:0;padding:12px;border:1px solid #ffffff20;border-radius:9px;background:#0a111d;color:#f5f6fa;font:12px 'DM Sans',sans-serif;outline:none}
+.vk-panel input:focus,.vk-panel select:focus,.vk-panel textarea:focus{border-color:#d6b15c}
+.vk-upload-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.vk-upload-grid label{padding:13px;border:1px dashed #d6b15c55;border-radius:11px;background:#d6b15c08}
+.vk-upload-grid small{color:#8e9bb0;font-size:10px;font-weight:400}
+.vk-privacy{padding:12px;border-left:3px solid #d6b15c;background:#d6b15c0d;color:#c4cbd7;font-size:10px;line-height:1.7}
+.vk-button,.vk-review-actions button{border:0;border-radius:9px;padding:12px 17px;background:linear-gradient(110deg,#b88a35,#e8cc80);color:#1b160c;font-size:11px;font-weight:800;cursor:pointer}
+.vk-button:disabled{opacity:.55;cursor:wait}
+.vk-secondary{border:1px solid #d6b15c66;border-radius:8px;padding:9px 13px;background:#d6b15c12;color:#e5c577;cursor:pointer}
+.vk-admin-head,.vk-app-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.vk-application{padding:16px;margin:12px 0;border:1px solid #ffffff16;border-radius:12px;background:#ffffff05}
+.vk-app-top b{display:block;font-size:13px}.vk-app-top small{display:block;margin-top:4px;color:#9ba6ba;font-size:10px}
+.vk-pill{padding:6px 9px;border-radius:20px;background:#d6b15c16;color:#e6c779;font-size:9px;text-transform:capitalize}
+.vk-doc-links{display:flex;flex-wrap:wrap;gap:12px;margin:13px 0;font-size:11px}
+.vk-doc-links a{color:#e7c879;text-decoration:underline}
+.vk-review-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.vk-review-actions button{padding:9px 11px;font-size:10px}
+.vk-review-actions button[data-review="rejected"]{background:#542b35;color:#ffdce2}
+.vk-review-actions button[data-review="resubmission_required"]{background:#4a3c20;color:#f6df9d}
+.vk-error{color:#ff9ba7;font-size:12px}
+.vk-name-badge{display:inline-grid;place-items:center;width:16px;height:16px;margin-left:7px;border-radius:50%;background:linear-gradient(135deg,#fff0b7,#d6b15c);color:#211707;font-size:10px;font-weight:900;vertical-align:middle;box-shadow:0 0 10px #d6b15c66}
+#avatar.vk-avatar-verified{position:relative;outline:2px solid #d6b15c;outline-offset:2px}
+#avatar.vk-avatar-verified:after{content:"✓";position:absolute;right:-5px;bottom:-5px;width:15px;height:15px;display:grid;place-items:center;border:2px solid #0b111d;border-radius:50%;background:#d6b15c;color:#1c1608;font-size:9px;font-weight:900}
+@media(max-width:600px){.vk-hero,.vk-status,.vk-panel{padding:16px}.vk-upload-grid{grid-template-columns:1fr}.vk-admin-head{align-items:flex-start}.vk-review-actions button{flex:1}}
